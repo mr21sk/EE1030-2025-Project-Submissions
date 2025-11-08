@@ -1,0 +1,35 @@
+\begin{table}[H]
+\centering
+\caption{Comparison of Power Iteration Based SVD with Other Algorithms}
+\begin{tabular}{|p{3cm}|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Algorithm} & \textbf{Main Idea} & \textbf{Advantages} & \textbf{Comparison with This Project's Algorithm} \\
+\hline
+
+\textbf{Power Iteration (used here)} &
+Finds dominant singular value/vector by repeated multiplication and normalization. &
+Simple, low memory, easy to implement. &
+Used in this project; good for top singular values but slower for full SVD. \\
+
+\hline
+\textbf{Rayleigh Quotient Iteration} &
+Refines eigenvalue estimates using Rayleigh quotient. &
+Faster convergence (cubic). &
+More accurate but needs solving linear systems; more complex than our method. \\
+
+\hline
+
+\textbf{Jacobi SVD} &
+Applies rotations to diagonalize the matrix. &
+Numerically stable and accurate. &
+Used in libraries like NumPy; slower and more complex for learning purposes. \\
+
+\hline
+\textbf{QR-based SVD} &
+Uses repeated $QR$ decompositions. &
+Reliable and robust for full decomposition. &
+Preferred in professional tools, but computationally heavier than power iteration. \\
+
+\hline
+\end{tabular}
+\end{table}
