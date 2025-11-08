@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Parameter} & \textbf{globe.jpeg} & \textbf{Values} \\ \hline
+k = 5   & Frobenius Error & 10.6721 \\
+        & Compression Ratio & 14.90$\times$ \\ \hline
+k = 20  & Frobenius Error & 5.8422 \\
+        & Compression Ratio & 3.49$\times$ \\ \hline
+k = 50  & Frobenius Error & 2.1376 \\
+        & Compression Ratio & 1.42$\times$ \\ \hline
+k = 100 & Frobenius Error & 1.1194 \\
+        & Compression Ratio & 0.72$\times$ \\ \hline
+\end{tabular}
+\caption{Vertical table showing $k$ values, Frobenius errors, and compression ratios for \texttt{globe.jpeg}.}
+\label{tab:globe_vertical}
+\end{table}
+
