@@ -1,0 +1,38 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+
+\usepackage{booktabs} 
+\usepackage{caption}  
+
+
+\begin{document}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Frobenius Norm Error $||A - A_k||_F$ vs. Rank $k$ for Greyscale Image}
+    \label{tab:greyscale_error}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{k} & \textbf{Frobenius Norm Error} \\
+        \midrule
+        1    & 41571.6025 \\
+        5    & 11146.3094 \\
+        10   & 7176.8048  \\ % Corrected from 71776.8048
+        50   & 1159.8881  \\
+        100  & 512.3456   \\
+        200  & 409.4631   \\
+        300  & 327.2920   \\
+        400  & 255.9508   \\
+        500  & 193.4281   \\
+        600  & 138.6045   \\
+        700  & 91.3990    \\
+        800  & 51.9071    \\
+        900  & 21.1870    \\
+        1000 & 1.7910     \\
+        1024 & 0.0000     \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\end{document}

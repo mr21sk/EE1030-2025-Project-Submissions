@@ -1,0 +1,714 @@
+\documentclass[11pt]{report}
+\usepackage{outline}
+\usepackage{pmgraph}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[normalem]{ulem}
+\title{\textcolor{black}{\Huge SOFTWARE PROJECT \\ Image Compression Using Truncated SVD}}
+\author{Kushal B N \\ EE25BTECH11035}
+
+%--------------------Make usable space all of page
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\setlength{\topmargin}{0in}
+\setlength{\headsep}{-.25in}
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{8.5in}
+%--------------------Indention
+\setlength{\parindent}{1cm}
+
+\begin{document}
+%--------------------Title Page
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Objective}
+The main objective of this project is to implement an image compression algorithm based on Truncated SVD from scratch.
+ This involves writing implementation of the SVD algorithm in the C programming language, reconstructing the images using only the top-k singular values, and analyze the results.
+ The core of the project is to discuss the trade-off between the chosen value k, the resulting image quality and the approximated error.
+ \subsection{Implementation Choice}
+This project was completed by choosing the \textbf{Option(B) - Full C implementation} approach.
+ This approach involved perforimng the entire project in the C programming language, including reading grayscale images directly(through the stbimage.h header file), implementing the truncated SVD from scratch and also writing the reconstructed images back to PNG/JPG format.
+ \section{Summary of the lecture on SVD by Gilbert Strang}
+
+\subsection{Singular Value Decomposition}
+The singular value decomposition is a fundamental matrix decomposition which exists for any matrix $A$ of size $m \times n$.
+ It expresses $A$ as a product of three matrices, that is,
+\begin{align*}
+A = U \Sigma V^{\top}
+\end{align*}
+where, 
+\begin{itemize}[label=-]
+    \item $U$ is an $m \times m$ orthogonal matrix whose columns are the left singular vectors i.e, the eigenvectors of $A A^{\top}$.
+ \item $\Sigma$ is an $m \times n$ diagonal matrix which has the non-negative singular values of $A$ as its diagonal elements.
+ \item $V$ is an $n \times n$ orthogonal matrix whose columns are the right singular vectors i.e, the eigenvectors of $A^{\top} A$
+\end{itemize}
+
+\subsection{Geometric Intuition behind SVD}
+The primary goal of SVD in the geometric sense is to find a unique orthonormal basis for the row space that converts into an orthogonal basis for the column space when multiplied by the matrix $A$.
+ That is for every orthogonal basis vector $v_i$ in the row space, and a orthogonal basis vector $u_i$ in the column space, they are related by
+\begin{align*}
+    A v_i = \sigma_i u_i
+\end{align*}
+where $\sigma_i$ is the singular value for the corresponding eigenvector.
+ \subsection{Computing the matrices $U$, $V$ and $\Sigma$}
+We have
+\begin{align*}
+    A V = U \Sigma
+\end{align*}
+\begin{align*}
+    \implies A = U \Sigma V^{-1} 
+\end{align*}
+\begin{align*}
+    \implies A = U \Sigma V^{\top}
+\end{align*}
+The matrix V can be obtained as
+\begin{align*}
+    A^{\top} A = V \Sigma^{\top} U^{\top} U \Sigma V^{\top}
+\end{align*}
+as the matrix U is orthogonal we get
+\begin{align*}
+    A^{\top} A = V \Sigma^2 V^{\top}
+\end{align*}
+So that V is the eigenvector matrix of $A^{\top} A$, and $\Sigma^2$ is the diagonal matrix containing the values $\sigma_i^2$.
+ \subsection{Relation to Subspaces}
+Through SVD, we can compute a basis for the matrix A of rank $r$ for all the four fundamental subspaces of Linear Algebra which are as below\\
+$v_1, v_2,...,v_r$ are the orthonormal basis vectors for row space of $A$.\\
+$u_1,u_2,...,u_r$ are the orthonormal basis vectors for the column space of $A$.\\
+$v_{r+1},....,v_n$ are the orthonormal basis vectors for the null space of $A$.\\
+$u_{r+1},....,u_m$ are the orthonormal basis vectors for the null space of $A^{\top}$.
+ \section{Implemented Algorithm}
+The are numerous algorithms which can be used to compute SVD, for this project, the Jacobi Eigenvalue Method has been used.
+ \subsection{Comparision of Algorithms}
+The various algorithms which can be used to compute SVD are below
+\begin{enumerate}
+    \item \textbf{Power Iteration: } This algorithm involves finding the largest singular value and the dominant eigenvector of a matrix by iteratively multiplying a vector with $A^{\top} A$.
+ This results in the seperation of the dominant right singular vector, $v_1$, which is then used to find the corresponding singular value $\sigma_1$ and the left singular vector $u_1$.
+ \item \textbf{Jacobi Eigenvalue Method: } This alagorithm involves applying a series of Jacobi rotations repeatedly to the matrix to make it converge into a diagonal matrix with the eigenvalues of the matrix as its diagonal elements.
+ there are two variants to this method
+     \beginZá{itemize}
+         \item One-Sided Jacobi: Applies rotations to only the right to iteratively orthogonalise the columns of A.
+         \item Two-Sided Jacobi: Applies rotations to both sides of A to diagonalize it.
+ \end{itemize}
+
+     \item \textbf{Lanczos Bidiagonalization: }This the professional method for computing the truncated SVD.
+ This is an advanced iterative algorithm that, in each step,  finds a good approximation for the top $k$ singular values.
+ \item \textbf{Randomized SVD:}This is a probabilistic approach for finding the SVD for large but low-rank matrices.
+ It computes an approximate SVD but offers greater speed for very large matrices.
+ \item \textbf{Golub-Kahan-Reinsch: }This is the industry standard method for very-large and dense matrices.
+ It first reduces A to a bidiagonal form and then uses a variant of the Gram-Schmidt Orthogonalization similar to the QR algorithm.
+ It is a highly efficient and fast algorithm, but very complex to implement.
+\end{enumerate}
+
+ \subsection{Jacobi Eigenvalue Method(The chosen Algorithm)}
+     The cyclic Jacobi eigenvalue algorithm was chosen to implement this project.
+ \subsubsection{The Math behind the Algorithm}
+     In this project, the approach is to first compute $B = A^{\top} A$ and then apply the Jacobi eigenvalue method to diagonalize it.
+ The Jacobi method works by applying a series of Jacob/Givens rotations in order to diagonalize the matrix $B$, the result of this diagonalization will be the matrix $\Sigma^2$ which has the eigenvalues of $\lambda_i = \sigma_i^2$.
+ A rotation is applied like
+     \begin{align*}
+         B \to J^{\top}BJ
+     \end{align*}
+     where J is the jacobi rotation matrix.
+ This happens in-place in the program and is such that it zeroes out every off-diagonal element $(p,q)$.
+ The side effect of this rotation is that the other values in the row $p$ and column $q$ also get affected but overall, the sum of the square of the off-diagonal elements is reduced each time the rotation is applied.
+ The algorithm proceeds in "swaps", applying these jacobi rotations to each unique off-diagonal pair (p,q), setting them to zero.
+ This process continues until the matrix is diagonal-enough that is, all the off-diagonal elements are below a small tolerance.
+ A limit to the number of sweeps is also added in the program to ensure convergence of the algorithm.
+ Now, the matrix $V$ is the product of all such Jacobi rotation matrices, which also is updated in-place in the program of the project.
+ The matrix $U$ is then computed by
+     \begin{align*}
+         U = A V \Sigma^{-1}
+     \end{align*}
+     
+\subsubsection{Pseduocode: Jacobi Eigenvalue function}
+     \begin{verbatim}
+FUNCTION Jacobi_Eigenvalue(A, n, V):
+    // A: n x n symmetric matrix (input/output)
+    // n: dimension of matrix
+    // V: n x n matrix (output, eigenvectors)
+    
+    // 1. Initialize V as an identity matrix
+    FOR i FROM 0 TO n-1:
+ 
+        FOR j FROM 0 TO n-1:
+            IF i = j THEN
+                V[i][j] = 1.0
+            ELSE
+                V[i][j] = 0.0
+            END IF
+        END FOR
+  
+   END FOR
+    
+    // 2. Iteratively apply Jacobi rotations
+    FOR iter FROM 1 TO MAX_ITERATIONS:
+        SET converged = TRUE
+        
+        // Cyclic sweep over all upper-triangle pairs (p, q)
+        FOR p FROM 0 TO n-2:
+            FOR q FROM p+1 TO n-1:
+          
+       
+                IF absolute_value(A[p][q]) <= tolerance THEN
+                    CONTINUE // Skip if already zero
+                END IF
+                
+                
+ SET converged = FALSE // Rotation is needed
+                
+                // Calculate rotation angle (theta)
+                SET tau = (A[p][p] - A[q][q]) / (2 * A[p][q])
+                SET t = sign(tau) / (absolute_value(tau) + sqrt(1 + tau*tau))
+       
+          SET c = 1.0 / sqrt(1 + t*t) // cos(theta)
+                SET s = c * t                 // sin(theta)
+                
+                // Apply two-sided rotation J^T * A * J
+   
+              SET A_pp = A[p][p]
+                SET A_qq = A[q][q]
+                SET A_pq = A[p][q]
+                
+                // Update diagonal
+            
+     A[p][p] = c*c*A_pp + s*s*A_qq + 2*s*c*A_pq
+                A[q][q] = s*s*A_pp + c*c*A_qq - 2*s*c*A_pq
+                
+                // Zero out off-diagonal
+                A[p][q] = 0.0
+               
+  A[q][p] = 0.0
+                
+                // Update rest of rows/cols p and q
+                FOR i FROM 0 TO n-1:
+                    IF (i != p AND i != q) THEN
+         
+                SET A_ip = A[i][p]
+                        SET A_iq = A[i][q]
+                        A[i][p] = c*A_ip + s*A_iq
+                        A[i][q] = -s*A_ip 
+ + c*A_iq
+                        A[p][i] = A[i][p]
+                        A[q][i] = A[i][q]
+                    END IF
+                END FOR
+
+         
+        // 3. Accumulate rotation in V: V_new = V_old * J
+                FOR i FROM 0 TO n-1:
+                    SET V_ip = V[i][p]
+                    SET V_iq = V[i][q]
+                
+     V[i][p] = c*V_ip + s*V_iq
+                    V[i][q] = -s*V_ip + c*V_iq
+                END FOR
+                
+            END FOR
+        END FOR
+        
+     
+    IF converged IS TRUE:
+            BREAK
+        END IF
+    END FOR
+    
+    // 4. Sort eigenvalues (on diagonal) and eigenvectors (columns of V)
+    FOR i FROM 0 TO n-2:
+        SET max_index = i
+        FOR j FROM i+1 TO n-1:
+            IF A[j][j] > A[max_index][max_index] THEN
+ 
+                SET max_index = j
+            END IF
+        END FOR
+        
+        IF max_index != i THEN
+            CALL swap(A[i][i], A[max_index][max_index])
+            CALL swap_columns(V, i, max_index)
+        END IF
+  
+   END FOR
+    
+    RETURN
+END FUNCTION
+\end{verbatim}
+
+\subsubsection{Pseudocode: Main SVD Function}
+This function orchestrates the SVD process.
+ \begin{verbatim}
+FUNCTION SVD(A, rows, cols, k):
+    // A: input matrix (rows x cols)
+    // k: number of singular values to keep
+    
+    // 1. Form the symmetric matrix C = A^T * A
+    SET A_t = transpose(A, rows, cols)
+    SET C = multiply(A_t, A, cols, rows, cols)
+
+    // 2. Find eigenvalues and eigenvectors of C
+    // V will store eigenvectors, C will be diagonalized
+    SET V = new_matrix(cols, cols)
+    CALL Jacobi_Eigenvalue(C, 
+ cols, V) // C and V are modified
+
+    // 3. Create k-truncated matrices
+    SET Sigma_k = new_matrix(k, k)
+    SET V_k = new_matrix(cols, k)
+    
+    // 4. Populate Sigma_k (from eigenvalues) and V_k (from eigenvectors)
+    FOR i FROM 0 TO k-1:
+        SET eigenvalue = C[i][i] // Get from diagonal of C
+        SET singular_value = square_root(eigenvalue)
+        Sigma_k[i][i] = singular_value
+     
+    
+        FOR j FROM 0 TO cols-1:
+            V_k[j][i] = V[j][i] // Copy first k columns of V
+        END FOR
+    END FOR
+
+    // 5. Calculate U_k using the formula U_k = A * V_k * Sigma_k_inv
+    SET Sigma_k_inv = new_matrix(k, k)
+    FOR i FROM 0 TO k-1:
+        IF Sigma_k[i][i] > tolerance THEN
+   
+          Sigma_k_inv[i][i] = 1.0 / Sigma_k[i][i]
+        ELSE
+            Sigma_k_inv[i][i] = 0.0
+        END IF
+    END FOR
+    
+    SET temp = multiply(A, V_k, rows, cols, k)
+    SET U_k = multiply(temp, Sigma_k_inv, rows, k, k)
+
+    // 6. Reconstruct the image A_k = U_k * Sigma_k * V_k^T
+    SET V_k_t = transpose(V_k, cols, k)
+ 
+    SET temp2 = multiply(Sigma_k, V_k_t, k, k, cols)
+    SET A_k = multiply(U_k, temp2, rows, k, cols)
+    
+    RETURN A_k
+END FUNCTION
+\end{verbatim}
+
+\subsection{Rationale for Chosen Algorithm}
+The cyclic Jacobi eigenvalue algorithm was chosen primarily because of the following reasons
+\begin{itemize}
+    \item \textbf{Ease of Implementation: }Compared to the other algorithms, the jacobi eigenvalue method was easier to implement in the C programming language, even though other algorithms have an upper-hand in terms of time complexity.
+ \item \textbf{High Accuracy and Numerical Stability for Symmetric Matrices: }The jacobi method is known for it's relatively higher accuracy for the value of the computed eigenvalues for symmetric matrices(which is the usecase here as we find the eigenvalues of $A^{\top} A$ through this method in our project).
+ \end{itemize}
+
+\section{Results and Error Analysis}
+
+\subsection{Reconstructed Images}
+The algorithm was applied to all the three test images provided.
+ The SVD for their pixel matrix was obtained and then reconstructed for different values of $k$ to demonstrate the effect of low-rank approximation on image quality,
+
+\begin{enumerate}
+    \item Einstein - Table 1
+    \begin{table}
+    \centering
+    \caption{Frobenius Norm Error $||A - A_k||_F$ vs. Rank $k$ for Einstein Image}
+    \label{tab:einstein_error}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{k} & \textbf{Frobenius Norm Error} \\
+        \midrule
+       
+  1   & 7264.6907   \\
+        5   & 4713.582231 \\
+        10  & 3249.147915 \\
+        20  & 2126.5594   \\
+        40  & 1163.7939   \\
+        60  & 665.0623    \\
+        80  & 348.0072    \\
+        100 
+ & 164.7806    \\
+        120 & 63.0673     \\
+        150 & 9.5268      \\
+        180 & 0.2302      \\
+        186 & 0.0000      \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \framebox{\parbox{0.6\textwidth}{\centering
+    \vspace{5cm}
+    Original Einstein Image
+    \vspace{5cm}
+  
+ }}
+  \caption{Original Einstein Image.}
+  \label{fig:einstein_original}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/einsteink1.jpg}
+    \caption{Einstein with k=1.}
+    \label{fig:einsteink1}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/einsteink5.jpg}
+    \caption{Einstein with k=5.}
+    \label{fig:einsteink5}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/einsteink10.jpg}
+    \caption{Einstein with k=10.}
+    \label{fig:einsteink10}
+  }
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/einsteink20.jpg}
+    \caption{Einstein with k=20.}
+    
+ \label{fig:einsteink20}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/einsteink40.jpg}
+    \caption{Einstein with k=40.}
+    \label{fig:einsteink40}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/einsteink100.jpg}
+    \caption{Einstein with k=100.}
+    \label{fig:einsteink100}
+  }
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/einstein120.jpg}
+    \caption{Einstein with k=120.}
+    \label{fig:einsteink120}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/einsteink180.jpg}
+    \caption{Einstein with k=180.}
+    \label{fig:einsteink180}
+  }
+  
+ \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/einstein182.jpg}
+    \caption{Einstein with k=182.}
+    \label{fig:einsteink182}
+  }
+\end{figure}
+
+
+
+ \item Globe - Table 2
+
+\begin{table}[htbp]
+    \centering
+    \caption{Frobenius Norm Error $||A - A_k||_F$ vs. Rank $k$ for Globe Image}
+    \label{tab:globe_error}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{k} & \textbf{Frobenius Norm Error} \\
+        \midrule
+        1   & 39783.1117   \\
+  
+       5   & 20704.2745 \\
+        10  & 15060.9365 \\
+        100 & 3672.9018   \\
+        200 & 1787.5815   \\
+        300 & 982.5480    \\
+        400 & 542.2492    \\
+        500 & 271.9808    \\
+        600 
+ & 108.5227     \\
+        700 & 26.3813      \\
+        800 & 0.5831      \\
+        840 & 0.0000      \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \framebox{\parbox{0.6\textwidth}{\centering
+    \vspace{5cm}
+    Original Globe Image
+    \vspace{5cm}
+  }}
+  \caption{Original Globe Image.}
+  \label{fig:globe_original}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \parbox{0.3\textwidth}{
+    
+ \centering
+    \includegraphics[width=0.9\linewidth]{figs/globek1.jpg}
+    \caption{Globe with k=1.}
+    \label{fig:globek1}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/globek5.jpg}
+    \caption{Globe with k=5.}
+    \label{fig:globek5}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/globek10.jpg}
+    \caption{Globe with k=10.}
+    \label{fig:globek10}
+  }
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/globek50.jpg}
+    \caption{Globe with k=50.}
+    \label{fig:globek50}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    
+ \includegraphics[width=0.9\linewidth]{figs/globek100.jpg}
+    \caption{Globe with k=100.}
+    \label{fig:globek100}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/globek200.jpg}
+    \caption{Globe with k=200.}
+    \label{fig:globek200}
+  }
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/globek500.jpg}
+    \caption{Globe with k=500.}
+    \label{fig:globek500}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/globek800.jpg}
+    \caption{Globe with k=800.}
+    \label{fig:globek800}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/globek840.jpg}
+    
+ \caption{Globe with k=840.}
+    \label{fig:globek840}
+  }
+\end{figure}
+
+\item Greyscale - Table 3
+
+\begin{table}[htbp]
+    \centering
+    \caption{Frobenius Norm Error $||A - A_k||_F$ vs. Rank $k$ for Greyscale Image}
+    \label{tab:greyscale_error}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{k} & \textbf{Frobenius Norm Error} \\
+        \midrule
+        1    & 41571.6025 \\
+        5    & 11146.3094 \\
+    
+     10   & 7176.8048  \\ % Corrected from 71776.8048
+        50   & 1159.8881  \\
+        100  & 512.3456   \\
+        200  & 409.4631   \\
+        300  & 327.2920   \\
+        400  & 255.9508   \\
+        500  & 193.4281   \\
+  
+       600  & 138.6045   \\
+        700  & 91.3990    \\
+        800  & 51.9071    \\
+        900  & 21.1870    \\
+        1000 & 1.7910     \\
+        1024 & 0.0000     \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ 
+  \centering
+  \framebox{\parbox{0.6\textwidth}{\centering
+    \vspace{5cm}
+    Original Greyscale Image
+    \vspace{5cm}
+  }}
+  \caption{Original Greyscale Image.}
+  \label{fig:greyscale_original}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/greyk1.png}
+    \caption{Greyscale with k=1.}
+    \label{fig:greyk1}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/greyk2.png}
+    \caption{Greyscale with k=2.}
+    \label{fig:greyk2}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/greyk5.png}
+    \caption{Greyscale with k=5.}
+    \label{fig:greyk5}
+  }
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+ 
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/greyk10.png}
+    \caption{Greyscale with k=10.}
+    \label{fig:greyk10}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/greyk50.png}
+    \caption{Greyscale with k=50.}
+    \label{fig:greyk50}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/greyk100.png}
+    \caption{Greyscale with k=100.}
+    \label{fig:greyk100}
+  }
+\end{Gigure}
+
+\begin{figure}[htbp]
+  \centering
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/greyk200.png}
+    \caption{Greyscale with k=200.}
+    \label{fig:greyk200}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+   
+  \centering
+    \includegraphics[width=0.9\linewidth]{figs/greyk500.png}
+    \caption{Greyscale with k=500.}
+    \label{fig:greyk500}
+  }
+  \hfill
+  \parbox{0.3\textwidth}{
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/greyk1000.png}
+    \caption{Greyscale with k=1000.}
+    \label{fig:greyk1000}
+  }
+\end{figure}
+
+\end{enumerate}
+
+
+\section{Trade-offs between $k$, image quality and compression}
+
+The algorithm sorts the singular values of the matrix in descending order i.e, the larger singular values are stored in the first few columns of the matrix and accordingly, the dominant singular vectors are also stored in the first columns of the matrix as well.
+ So that, most of the "energy", or in other words, the structure of the image is mostly preserved.
+ It is the more minute and finer details of the image that are stored in the later columns of the SVD matrices, which are represented by smaller singular values.
+ A way to quantify the relationship between the value of $k$ and image quality is by calculating the approximate error using the frobenius norm(as done in the previous section for all the three images).
+ The approximation error produced in reconstructing the image(through the matrix $A_k$) by the SVD algorithm is given by
+\begin{align*}
+    ||A - A_k||_F
+\end{align*}
+where $||.||$ is the frobenius norm.
+ The frobenius norm of a matrix $A$ is defined as
+\begin{align*}
+    ||A||_F = \sqrt{\sum_{i=1}^n\sum_{j=1}^n a_{ij}^2}
+\end{align*}
+So that in case of SVD, 
+\begin{align}
+    ||A - A_k||_F = \sqrt{\sum_{i=k+1}^n \sigma_i^2}
+\end{align}
+where, $\sigma_i$ are the singular values.
+ As the value of $k$ increases, the error decreases and thus the image quality increases(as can be implied from the data for the three images obtained in the previous section).
+ The minimum value of frobenius approximate error is obtained when an image is reconstructed through truncated SVD(which we are doing here).
+ Now, talking about the compression, initially, the image represented by the matrix $A$ requires us to store $mn$ number of pixel values in order to get the full image.
+ But now, for reconstructing the compressed image through the truncated SVD matrix $A_k$ which takes only the top-$k$ singular values, we need:
+\begin{itemize}
+    \item $mk$ values which is $m$ rows and $k$ columns of the matrix $U$
+    \item $k$ singular values which are diagonal elements of the matrix $\Sigma$.
+ \item $kn$ values which is $k$ rows and $m$ columns of the matrix $V$
+\end{itemize}
+Therefore, the total number of values now required to reconstruct the compressed image are $k(1+m+n)$.
+ So the extent of compression can be quantified by the compression ratio which is equal to $(1 - \frac{k(1+m+n)}{mn})$.
+ Hence, low values of $k$ give higher value of compression ratio but in turn compromise on the image quality as discussed before.
+ Higher values of $k$ result in less-efficient compression but more clarity in the reconstructed images.
+ \section{Conclusion}
+This project demonstrates successfully the implementation and application of the Truncated SVD algorithm for Image compression.
+ The core objective was acheived by building a complete end-to-end C program, which used the header file stbimage.h in order to read/write images i.e, image I/O, computes the truncated SVD from scratch and then reconstructs the compressed image.
+ The chosen implementation, through the Jacobi eigenvalue method proved to be efficient in calculating the SVD.
+ The key finding from the project and further analysis is that the truncated SVD is a highly-efficient method for image reconstruction as it preserves most of the dominant parts of the pixel matrix(of the image) in the first few columns itself.
+ This allows for a significant reduction in the memory storage required to construct the images, while still retaining a significant part of the clarity of the image.
+ The project implementation confirms that Truncated SVD is indeed a highly-efficient algorithm for lossy image compression, balancing both image quality and compression.
+ 
+\section{References}
+\begin{enumerate}
+\item \href{https://youtu.be/TX_vooSnhm8?si=ktDriPNfkwcjv2IS}{Gilbert Strang MIT Lecture on SVD} and - for getting an understanding of the singular value decomposition.
+ \item \href{https://www.cs.cmu.edu/~venkatg/teaching/CStheory-infoage/book-chapter-4.pdf}{SVD} and \href{https://www.cs.utexas.edu/~inderjit/public_papers/HLA_SVD.pdf}{Algorithms} - for comprehending SVD in a better way and also to get to know about other various algorithms that can be used to implement SVD.
+ \item \href{https://phys.au.dk/~fedorov/Numeric/now/Book/eigen.pdf}{Jacobi Eigenvalue Method} - for studying the theory related to the jacobi algorithm.
+ \item \href{https://github.com/nothings/stb}{stbimage} - The header files for reading and writing the images were downloaded from this github repository.
+
+\end{enumerate}
+\end{document}

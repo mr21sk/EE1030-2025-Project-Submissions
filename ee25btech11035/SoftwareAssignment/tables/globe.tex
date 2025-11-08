@@ -1,0 +1,39 @@
+\documentclass[11pt, a4paper]{article}
+
+
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+
+
+\usepackage{booktabs}
+\usepackage{caption} 
+
+% --- END PREAMBLE ---
+
+\begin{document}
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Frobenius Norm Error $||A - A_k||_F$ vs. Rank $k$ for Globe Image}
+    \label{tab:globe_error}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{k} & \textbf{Frobenius Norm Error} \\
+        \midrule
+        1   & 39783.1117   \\
+        5   & 20704.2745 \\
+        10  & 15060.9365 \\
+        100 & 3672.9018   \\
+        200 & 1787.5815   \\
+        300 & 982.5480    \\
+        400 & 542.2492    \\
+        500 & 271.9808    \\
+        600 & 108.5227     \\
+        700 & 26.3813      \\
+        800 & 0.5831      \\
+        840 & 0.0000      \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\end{document}
