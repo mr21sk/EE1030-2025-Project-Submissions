@@ -1,0 +1,511 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[a4paper, margin=1in, onecolumn]{geometry} 
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
+\usepackage{parskip}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{gvv-book}
+\usepackage{gvv}
+\usepackage{hyperref}
+\usepackage{cite}
+\lstset{
+  language=C,
+  captionpos=b,
+  numberstyle=\tiny\color{gray},
+  numbers=left,
+  stepnumber=1,
+  numbersep=5pt,
+  showstringspaces=false,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!40!black},
+  stringstyle=\color{purple},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible
+}
+
+\title{Image Compression Using Truncated SVD}
+\author{Puni Aditya - EE25BTECH11046}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report explains the mathematical and algorithmic implementation of "Image Compression Using Truncated SVD" project. The method employed computes the rank - k approximation of an image by the \textbf{Lanczos bidiagonalization algorithm} followed by an \textbf{Implicit QR Shift Algorithm} which is used in place of standard \textbf{QR Algorithm} to increase the numerical stability.
+\end{abstract}
+
+\section{Singular Value Decomposition}
+The SVD is closely associated with the eigenvalue decomposition $\vec{Q}\vec{\Lambda}\vec{Q}^\top$ of a positive definite matrix. The eigenvalues are in the diagonal matrix $\vec{\Lambda}$.\cite{book1} The eigenvector matrix $\vec{Q}$ is orthogonal because eigenvectors are chosen such that they are orthonormal.However, this method of decomposition cannot be defined for many matrices (for example, all rectangular matrices). So, to define a similar decomposition valid for all matrices,
+\begin{align*}
+	\vec{A} = \vec{U}\vec{\Sigma}\vec{V}^\top
+\end{align*}
+was defined such $\vec{U}$ and $\vec{V}^\top$ are orthogonal matrices, but not necessarily transpose of each other. \\
+The rectangular diagonal matrix $\vec{\Sigma}$ has positive entries $\sigma_1$, $\sigma_2$, ..., $\sigma_r$. These are called the \textbf{singular values} of the matrix $\vec{A}$. The number of singular values of $\vec{A}$, r, is the same as the rank of $\vec{A}$. The rest of the $\vec{\Sigma}$ matrix has all its entries as zero. \\
+Also,
+\begin{align*}
+	\sigma_1 \geq \sigma_2 \geq \dots \geq \sigma_r
+\end{align*}
+The columns of $\vec{U}_{m \times m}$ are the eigenvectors of $\vec{A}\vec{A}^\top$ and the columns of $\vec{V}_{n \times n}$ are the eigenvectors of $\vec{A}^\top\vec{A}$. \\
+The r singular values in the matrix $\vec{\Sigma}_{m \times n}$ are the square roots of the non-zero eigenvalues of both $\vec{A}\vec{A}^\top$ and $\vec{A}^\top\vec{A}$. \\
+The orthonormal bases $\vec{U}$ and $\vec{V}$ are chosen such that
+\begin{align*}
+	\vec{A}\vec{v_j} = \vec{\sigma_j}\vec{u_j}
+\end{align*}
+where $\vec{v_j}$ is the j-th column of $\vec{V}$, $\vec{\sigma_j}$ is the j-th singular value and $\vec{u_j}$ is the j-th column of $\vec{U}$. \\
+\textbf{Proof:}
+\begin{align*}
+	\vec{A}\vec{A}^\top &= \brak{\vec{U}\vec{\Sigma}\vec{V}^\top}\brak{\vec{V}\vec{\Sigma}^\top\vec{U}^\top} \\
+	&= \vec{U}\vec{\Sigma}\vec{\Sigma}^\top\vec{U}^\top \\
+	\vec{A}^\top\vec{A} &= \brak{\vec{V}\vec{\Sigma}^\top\vec{U}^\top}\brak{\vec{U}\vec{\Sigma}\vec{V}^\top} \\
+	&= \vec{V}\vec{\Sigma}^\top\vec{\Sigma}\vec{V}^\top \\
+\end{align*}
+$\vec{U}$ is the eigenvector matrix of $\vec{A}\vec{A}^\top$ and its eigenvalue matrix is $\vec{\Lambda} = \vec{\Sigma}\vec{\Sigma}^\top$, similarly $\vec{V}$ is the eigenvector matrix of $\vec{A}^\top\vec{A}$ and its eigenvalue matrix is $\vec{\Lambda} = \vec{\Sigma}^\top\vec{\Sigma}$.	
+\begin{align*}
+	\vec{A}^\top\vec{A}\vec{v_j} &= \vec{\sigma_j}^2\vec{v_j} \\
+	\vec{A}\vec{A}^\top\vec{A}\vec{v_j} &= \vec{\sigma_j}^2\vec{A}\vec{v_j}
+\end{align*}
+$\implies$ $\vec{A}\vec{v_j}$ is an eigenvector of $\vec{A}\vec{A}^\top$. Also,
+\begin{align*}
+	\vec{A}^\top\vec{A}\vec{v_j} &= \vec{\sigma_j}^2\vec{v_j} \\
+	\vec{v_j}^\top\vec{A}^\top\vec{A}\vec{v_j} &= \vec{\sigma_j}^2\vec{v_j}^\top\vec{v_j} \\
+	\norm{\vec{A}\vec{v_j}}^2 &= \vec{\sigma_j}^2 \\
+\end{align*}
+So, the unit eigenvector 
+\begin{align*}
+	\frac{\vec{A}\vec{v_j}}{\vec{\sigma_j}} = \vec{u_j}
+\end{align*}
+
+\section{Introduction}
+By the Eckart-Young-Mirsky theorem, the best rank-$k$ approximation of $\vec{A}$ is obtained by keeping only the top $k$ singular values and their corresponding vectors:
+\begin{align}
+    \vec{A_k} = \vec{U_k} \vec{\Sigma_k} \vec{V_k}^\to[ = \sum_{i=1}^{k} \vec{\sigma_i}\vec{u_i}\vec{v_i}^\top
+\end{align}
+This $\vec{A_k}$ captures most of the image's visual information while requiring storage for only $k(m+n+1)$ values, achieving compression. \\
+\textbf{Truncated SVD} using \textbf{Lanczos Bidiagonalization}\cite{book2} is used because full-scale \textbf{SVD} is computationally difficult and time-consuming. This iterative method avoids computation of full SVD and directly computes the $\vec{A_k}$.
+
+\section{Algorithm}
+First, we reduce the large $m \times n$ matrix $\vec{A}$ to a small $(k+1) \times k$ bidiagonal matrix $\vec{B}$. We then compute the SVD of this smaller matrix. Finally, the result is used to reconstruct the rank-$k$ approximation $\vec{A_k}$.
+
+\subsection{Step 1: Lanczos Bidiagonalization}
+This is an iterative method that, after $k$ steps, generates two sets of orthogonal vectors, $\vec{P_{k+1}} = \sbrak{\vec{p_1}, \dots, \vec{p_{k+1}}}$ and $\vec{Q_k} = \sbrak{\vec{q_1}, \dots, \vec{q_k}}$, and a lower bidiagonal matrix $\vec{B_k}$ which is a $\brak{k+1} \times k$ matrix. \textbf{Note:} This algorithm is only a part of Golub-Kahan Bidiagonalization which finds the complete decomposition $\vec{A} = \vec{U}\vec{B}\vec{V}^\top$
+
+\subsubsection{Mathematical Foundation}
+We start with an initial random vector $\vec{q_1}$ where $\norm{\vec{q_1}}_2 = 1$. The algorithm proceeds by generating vectors $\vec{p_j}$ and $\vec{q_{j+1}}$ at each step $j$.
+\begin{align}
+    \vec{r_j} &= \vec{A}\vec{q_j} - \beta_j\vec{p_{j-1}} \label{eq:lanczos_r} \\
+    \alpha_j &= \norm{\vec{r}_j}_2 \\
+    \vec{p_j} &= \frac{\vec{r_j}}{\alpha_j} \\
+    \vec{s_{j+1}} &= \vec{A}^\top\vec{p_j} - \alpha_j\vec{q_j} \label{eq:lanczos_s} \\
+    \beta_{j+1} &= \norm{\vec{s_{j+1}}}_2 \\
+    \vec{q_{j+1}} &= \frac{\vec{s_{j+1}}}{\beta_{j+1}}
+\end{align}
+After $k$ steps, these recurrences can be expressed in matrix form. From \eqref{eq:lanczos_r} and \eqref{eq:lanczos_s}, we have
+\begin{align}
+    \vec{A}\vec{q_j} &= \alpha_j\vec{p_j} + \beta_j\vec{p_{j-1}} \\
+    \vec{A}^\top\vec{p_j} &= \alpha_j\vec{q_j} + \beta_{j+1}\vec{q_{j+1}}
+\end{align}
+These $k$ vector equations together in a matrix form give the \textbf{Lanczos Bidiagonalization}
+\begin{align}
+    \vec{A}\vec{Q_k} &= \vec{P_{k+1}}\vec{B_k} \label{eq:bidiag_1} \\
+    \vec{A}^\top\vec{P_{k+1}} &= \vec{Q_k}\vec{B_k}^\top + \beta_{k+1}\vec{q_{k+1}}\vec{e_{k+1}}^\top \label{eq:bidiag_2}
+\end{align}
+where $\vec{Q_k} = \sbrak{\vec{q_1}, \dots, \vec{q_k}}$, $\vec{P_{k+1}} = \sbrak{\vec{p_1}, \dots, \vec{p_{k+1}}}$, and $\vec{B_k}$ is the $(k+1) \times k$ bidiagonal matrix with entries of the form
+\begin{align}
+    \vec{B_k} = 
+    \myvec{
+        \alpha_1 & 0 & \dots & 0 \\
+        \beta_2 & \alpha_2 & \dots & 0 \\
+        0 & \beta_3 & \ddots & \vdots \\
+        \vdots & \dots & \ddots & \alpha_k \\
+        0 & \dots & \dots & \beta_{k+1}
+    }
+\end{align}
+This effectively projects the action of $\vec{A}$ onto a small \textbf{Krylov subspace}, with the small matrix $\vec{B_k}$ capturing the properties of $\vec{A}$.
+
+\subsubsection{Pseudocode}
+\begin{algorithm}[H]
+	\caption{Lanczos Bidiagonalization (Golub-Kahan)}
+	\label{alg:lanczos}
+	\begin{algorithmic}[1]
+	\State Initialize $\vec{p_0} = 0$, $\beta_1 = 0$, $\vec{q_1}$ = random vector with $\norm{\vec{q_1}}_2 = 1$
+	\For{$j = 1, 2, \dots, k$}
+	    \State $\vec{r} \gets \vec{A}\vec{q_j} - \beta_j\vec{p_{j-1}}$
+	    \State $\alpha_j \gets \norm{\vec{r}}_2$
+	    \State $\vec{p_j} \gets \frac{\vec{r}}{\alpha_j}$
+	    \State $\vec{s} \gets \vec{A}^\top\vec{p_j} - \alpha_j\vec{q_j}$
+	    \State $\beta_{j+1} \gets \norm{\vec{s}}_2$
+	    \State $\vec{q_{j+1}} \gets \frac{\vec{s}}{\beta_{j+1}}$
+	\EndFor
+	\State \Return $\vec{P_{k+1}} = \sbrak{\vec{p_1}, \dots, \vec{p_{k+1}}}$, $\vec{Q_{k+1}} = \sbrak{\vec{q_1}, \dots, \vec{q_{k+1}}}$, $\vec{B_k}$
+	\end{algorithmic}
+\end{algorithm}
+
+\subsection{Stabilization with Full Re-orthogonalization}
+\subsubsection{Mathematical Foundation}
+In float-point arithmetic, the vectors generated by Algorithm \ref{alg:lanczos} quickly lose their theoretical orthogonality. That is, $\vec{P}^\top\vec{P} \neq \vec{I}$ and $\vec{Q}^\top\vec{Q} \neq \vec{I}$. This loss of orthogonality causes a critical numerical issue leading to inaccurate singular values and poor convergence which can corrupt the image being produced. The solution for this is \textbf{Full Re-orthogonalization}. At each step, we explicitly make the newly computed vector orthogonal to all previously computed vectors in its set using a modified Gram-Schmidt process.
+\begin{align}
+    \vec{r} &\leftarrow \vec{r} - \sum_{i=1}^{j-1} \brak{\vec{p}_i^\top\vec{r}}\vec{p_i} \\
+    \vec{s} &\leftarrow \vec{s} - \sum_{i=1}^{j} \brak{\vec{q_i}^\top\vec{s}}\vec{q_i}
+\end{align}
+This process is computationally more expensive, increasing the time complexity from $\Theta{\brak{kmn}}$ to $\Theta{\brak{k^2\brak{m+n}}}$, but it is necessary for numerical stability.
+
+\subsubsection{Pseudocode}
+\begin{algorithm}[H]
+	\caption{Lanczos Bidiagonalization with Full Re-orthogonalization}
+	\label{alg:lanczos_reortho}
+	\begin{algorithmic}[1]
+	\State Initialize $\vec{p_0} = 0$, $\beta_1 = 0$, $\vec{q_1}$ = random vector with $\norm{\vec{q_1}}_2 = 1$
+	\For{$j = 1, 2, \dots, k$}
+	    \State $\vec{r} \gets \vec{A}\vec{q_j} - \beta_j\vec{p_{j-1}}$
+	    \For{$i = 1, \dots, j-1$} \Comment{Re-orthogonalize \textbf{r} against previous \textbf{p} vectors}
+	        \State $\vec{r} \gets \vec{r} - \brak{\vec{p_i}^\top\vec{r}}\vec{p_i}$
+	    \EndFor
+	    \State $\alpha_j \gets \norm{\vec{r}}_2$
+	    \State $\vec{p_j} \gets \frac{\vec{r}}{\alpha_j}$
+	    \State $\vec{s} \gets \vec{A}^\top\vec{p_j} - \alpha_j\vec{q_j}$
+	    \For{$i = 1, \dots, j$} \Comment{Re-orthogonalize \textbf{s} against previous \textbf{q} vectors}
+	        \State $\vec{s} \gets \vec{s} - \brak{\vec{q_i}^\top\vec{s}}\vec{q_i}$
+	    \EndFor
+	    \State $\beta_{j+1} \gets \norm{\vec{s}}_2$
+	    \State $\vec{q_{j+1}} \gets \frac{\vec{s}}{\beta_{j+1}}$
+	\EndFor
+	\State \Return $\vec{P_{k+1}}$, $\vec{Q_{k+1}}$, $\vec{B_k}$
+	\end{algorithmic}
+\end{algorithm}
+
+\subsection{Step 2: Solving the Bidiagonal System}
+\subsubsection{Mathematical Foundation}
+We now need to find the SVD of the small $(k+1) \times k$ matrix $\vec{B_k}$. Let
+\begin{align}
+    \vec{B_k} = \vec{U_B}\vec{\Sigma_k}\vec{V_B}^\top
+\end{align}
+The singular values of $\vec{B_k}$ (the diagonal of $\vec{\Sigma_k}$) are the values that approximate the singular values of $\vec{A}$. \\
+Consider the $k \times k$ matrix $\vec{T} = \vec{B_k}^\top\vec{B_k}$.
+\begin{align}
+    \vec{T} &= \vec{B_k}^\top\vec{B_k} \\
+    &= \brak{\vec{V_B}\vec{\Sigma_k}^\top\vec{U_B}^\top}\brak{\vec{U_B}\vec{\Sigma_k}\vec{V_B}^\top} \\
+    &= \vec{V_B}\brak{\vec{\Sigma_k}^\top\vec{\Sigma_k}}\vec{V_B}^\top \\
+    &= \vec{V_B}\vec{\Sigma_k}^2\vec{V_B}^\top
+\end{align}
+This shows that $\vec{V_B}$ is the matrix of eigenvectors of $\vec{T}$, and the eigenvalues of $\vec{T}$ are the squares of the singular values required. ($\lambda_i = \sigma_i^2$). \\
+Because $\vec{B_k}$ is bidiagonal, $\vec{T} = \vec{B_k}^\top\vec{B_k}$ is a \textbf{symmetric tridiagonal matrix}. We can find the eigenvalues ($\vec{\Lambda} = \vec{\Sigma_k}^2$) and eigenvectors ($\vec{V_B}$) of $\vec{T}$ in a easier form because of this.
+
+\subsubsection{Tridiagonal Implicit QL Algorithm}
+To solve the symmetric tridiagonal eigenproblem $\vec{T}\vec{V_B} = \vec{V_B}\vec{\Lambda}$, we use the Tridiagonal Implicit QL Algorithm. This algorithm is an implementation of the \textbf{Implicit QR-shift algorithm}. It iteratively applies QR factorizations with shifts to the matrix $\vec{T}$ until its off-diagonal elements become negligibly small.
+\begin{align}
+    \vec{T_0} &= \vec{T} \\
+    \vec{T_i} - s_i\vec{I} &= \vec{Q_i}\vec{R_i}\text{ (QR factorization with shift }s_i\text{)} \\
+    \vec{T_{i+1}} &= \vec{R_i}\vec{Q_i} + s_i\vec{I}
+\end{align}
+As $i \to \infty$, $\vec{T}_i \to \vec{\Lambda}$. This process is called \textbf{implicit} because the $\vec{Q}$ and $\vec{R}$ matrices are never formed explicitly; instead, a series of Givens rotations are applied to achieve the same result, which is much faster and more stable. The product of all Givens transformations accumulates to form the eigenvector matrix $\vec{V_B}$. The shift used he is the Wilkinson Shift.
+\begin{align}
+	\mu = \alpha_{n-1} + d - sign\brak{d}\sqrt{d^2 + \beta_{n-1}^2}
+\end{align}
+where $d = \frac{\alpha_{n-1}-\alpha_n}{2}$, $\alpha_{n-1}$, $\alpha_n$ are the last two diagonal elements and $\beta_{n-1}$ is the last off-diagonal element of the symmetric tridiagonal matrix.
+
+\begin{algorithm}[H]
+	\caption{Implicit QR-shift}
+	\label{alg:tridiagql}
+	\begin{algorithmic}[1]
+	\State Initialize $\vec{V}_B = \vec{I}$ \Comment{d[1..k] holds the diagonal of T, e[1..k] holds the off-diagonal}
+	\For{$i = 1, \dots, k$}
+	    \State \texttt{iteration} = 0
+	    \Loop
+	        \State Check for deflation (small $e[m]$) \Comment{Find eigenvalue on submatrix m..k}
+	        \If{deflation at $m$}
+	            \State Eigenvalue is $d[m]$
+	            \State \textbf{break loop}
+	        \EndIf
+	        \State \texttt{iteration} $\leftarrow$ \texttt{iteration} + 1
+	        \State $s \gets \text{WilkinsonShift}(d[m-1], d[m], e[m])$ \Comment{Perform implicit QR step with this shift}
+	        \State Apply sequence of Givens rotations to d and e from $m$ to $k$
+	        \State Accumulate rotations into $\vec{V_B}$
+	    \EndLoop
+	\EndFor
+	\State \Return Eigenvalues $d$ (which are $\sigma_i^2$), Eigenvectors $\vec{V_B}$
+	\end{algorithmic}
+\end{algorithm}
+
+\subsection{Step 3: Reconstructing the Final SVD}
+\subsubsection{Mathematical Foundation}
+From Step 2, we have the singular values $\vec{\Sigma_k} = \sqrt{\vec{\Lambda}}$ and the right singular vectors $\vec{V_B}$ of $\vec{B_k}$. To find the left singular vectors $\vec{U_B}$,
+\begin{align}
+    \vec{B_k}\vec{V_B} = \vec{U_B}\vec{\Sigma_k}\implies\vec{U_B} = \vec{B_k}\vec{V_B}\vec{\Sigma_k}^{-1} \label{eq:U_B}
+\end{align}
+We substitute the SVD of $\vec{B_k}$ into the Lanczos relation \eqref{eq:bidiag_1}:
+\begin{align}
+    \vec{A}\vec{Q_k} = \vec{P_{k+1}}\vec{B_k} = \vec{P_{k+1}}\brak{\vec{U_B}\vec{\Sigma_k}\vec{V_B}^\top}
+\end{align}
+Post-multiplying by $\vec{V_B}$, we get
+\begin{align}
+    \vec{A}\brak{\vec{Q_k}\vec{V_B}} = \brak{\vec{P_{k+1}}\vec{U_B}}\vec{\Sigma_k}
+\end{align}
+This is identical to the SVD relation $\vec{A}\vec{V} = \vec{U}\vec{\Sigma}$. Therefore, we can identify the final truncated SVD components of $\vec{A}$.
+\begin{align}
+    \vec{V_k} &= \vec{Q_k}\vec{V_B} \label{eq:final_V} \\
+    \vec{U_k} &= \vec{P_{k+1}}\vec{U_B} \label{eq:final_U} \\
+    \vec{\Sigma_k} &= \vec{\Sigma_k} \text{ (from Step 2)}
+\end{align}
+The final rank-$k$ approximated image matrix $\vec{A_k}$ is reconstructed by
+\begin{align}
+    \vec{A_k} = \vec{U_k}\vec{\Sigma_k}\vec{V_k}^\top
+\end{align}
+$\vec{P_{k+1}}$ is $m \times \brak{k+1}$ and $\vec{U_B}$ (from \eqref{eq:U_B}) is $\brak{k+1} \times k$, so their product $\vec{U_k}$ is $m \times k$. Similarly, $\vec{V_k}$ is $n \times k$.
+
+\subsection{Error Analysis}
+The quality of the compression is measured by the \textbf{Frobenius norm} of the error matrix, $\norm{\vec{A} - \vec{A_k}}_F$. The \textbf{relative Frobenius norm error} measures what fraction of the image's quality is lost:
+\begin{align}
+    \text{Error}_{\text{rel}} = \frac{\norm{\vec{A} - \vec{A_k}}_F}{\norm{\vec{A}}_F}
+\end{align}
+The following tables show the observed relative Frobenius norm error for different values of $k$ for the four test images.
+\begin{table}[H]
+    \centering
+    \caption{Frobenius Norm Error vs. $k$ for einstein.jpg}
+    \label{tab:frobenius_1}
+    \input{tables/einstein_frobenius.tex}
+\end{table}
+\begin{table}[H]
+    \centering
+    \caption{Frobenius Norm Error vs. $k$ for globe.jpg}
+    \label{tab:frobenius_2}
+    \input{tables/globe_frobenius.tex}
+\end{table}
+\begin{table}[H]
+    \centering
+    \caption{Frobenius Norm Error vs. $k$ for greyscale.png}
+    \label{tab:frobenius_3}
+    \input{tables/greyscale_frobenius.tex}
+\end{table}
+\newpage
+For the RGB image, the overall relative Frobenius norm error is the average of the relative Frobenius norm error of each colour channel.
+\begin{table}[H]
+    \centering
+    \caption{Frobenius Norm Error vs. $k$ for panda.jpg}
+    \label{tab:frobenius_4}
+    \input{tables/panda_frobenius.tex}
+\end{table}
+As expected, the error decreases monotonically as $k$ increases, as more singular values (more information) are retained.
+
+\subsection{Performance and Complexity}
+\begin{itemize}
+    \item \textbf{Full SVD (\texttt{numpy.linalg.svd}):} Standard algorithms like Golub-Reinsch or R-SVD (using \texttt{gesdd}) compute the full SVD. For an $m \times n$ matrix with $m \ge n$, the complexity is $\Theta\brak{mn^2}$. For a square $n \times n$ image, this is $\Theta\brak{n^3}$.
+    \item \textbf{Truncated SVD (Lanczos)}
+    \begin{enumerate}
+        \item \textbf{Lanczos Bidiagonalization ($k$ steps)} The costliest is $k$ matrix-vector products with $\vec{A}$ ($\Theta\brak{mn}$) and $\vec{A}^\top$ ($\Theta\brak{mn}$). So, overall cost is $\Theta\brak{kmn}$.
+        \item \textbf{Full Re-orthogonalization:} At step $j$, we perform $\Theta\brak{j}$ dot products of length $m$ and $n$. The overall cost for this step is $\Theta\brak{k^2\brak{m+n}}$.
+        \item \textbf{SVD of Tridiagonal Matrix:} Solving the $k \times k$ tridiagonal eigenvalue decomposition problem (\texttt{tridiagql}) is very fast. It is $\Theta\brak{k^2}$ if only eigenvalues are needed, or $\Theta\brak{k^3}$ for eigenvectors.
+        \item \textbf{Reconstruction:} Forming $\vec{U_k}$ \eqref{eq:final_U} and $\vec{V_k}$ \eqref{eq:final_V} involves matrix-matrix products costing $\Theta\brak{mk^2}$ and $\Theta\brak{nk^2}$.
+    \end{enumerate}
+    The total complexity is $\Theta\brak{kmn + k^2\brak{m+n}}$. Since for truncated compression, we choose $k \ll n,m$, the overall time complexity is $\Theta\brak{kmn}$.
+\end{itemize}
+The table below compares the runtime of my pure C implementation against the standard \texttt{numpy.linalg.svd} function.
+\begin{table}[H]
+    \centering
+    \caption{Runtime and Error Comparison for panda.jpg}
+    \label{tab:runtime}
+    \input{tables/comparison.tex}
+\end{table}
+The results show that the Lanczos SVD performs truncation better, however \texttt{numpy.linalg.svd} is faster because of its use of inbuilt \textbf{Level - 1 BLAS Matrix Operations}.
+
+\section{Image Results}
+The following figures show the result of the method in action and the resulting image quality. 
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/einstein/einstein.jpg}
+	    \caption{Original Image: 6 KB}
+	    \label{fig:original1}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/einstein/output5.jpg}
+	    \caption{k = 5: 4.1 KB}
+	    \label{fig:5_1}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/einstein/output10.jpg}
+	    \caption{k = 10: 4.6 KB}
+	    \label{fig:10_1}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/einstein/output20.jpg}
+	    \caption{k = 20: 5.1 KB}
+	    \label{fig:20_1}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/einstein/output50.jpg}
+	    \caption{k = 50: 5.7 KB}
+	    \label{fig:50_1}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/einstein/output100.jpg}
+	    \caption{k = 100: 6 KB}
+	    \label{fig:100_1}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/einstein/output150.jpg}
+	    \caption{k = 150: 6 KB}
+	    \label{fig:150_1}
+	\end{subfigure}
+	\caption{Comparison of the original image and the reconstructed images for einstein.jpg}
+    \label{fig:images}
+\end{figure}
+\newpage
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/globe/globe.jpg}
+	    \caption{Original Image: 146.6 KB}
+	    \label{fig:original2}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/globe/output5.jpg}
+	    \caption{k = 5: 23.7 KB}
+	    \label{fig:5_2}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/globe/output10.jpg}
+	    \caption{k = 10: 26.1 KB}
+	    \label{fig:10_2}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/globe/output20.jpg}
+	    \caption{k = 20: 32.2 KB}
+	    \label{fig:20_2}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/globe/output50.jpg}
+	    \caption{k = 50: 37.4 KB}
+	    \label{fig:50_2}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/globe/output100.jpg}
+	    \caption{k = 100: 39.5 KB}
+	    \label{fig:100_2}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/globe/output200.jpg}
+	    \caption{k = 200: 33.2 KB}
+	    \label{fig:200_2}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.3\textwidth}
+	    \includegraphics[width=\textwidth]{figs/globe/output500.jpg}
+	    \caption{k = 500: 31.4 KB}
+	    \label{fig:500_2}
+	\end{subfigure}
+	\caption{Comparison of the original image and the reconstructed images for globe.jpg}
+    \label{fig:images}
+\end{figure}
+\newpage
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/greyscale/greyscale.png}
+	    \caption{Original Image: 926 KB}
+	    \label{fig:original3}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/greyscale/output5.jpg}
+	    \caption{k = 5: 34 KB}
+	    \label{fig:5_3}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/greyscale/output10.jpg}
+	    \caption{k = 10: 32.8 KB}
+	    \label{fig:10_3}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/greyscale/output20.jpg}
+	    \caption{k = 20: 30.7 KB}
+	    \label{fig:20_3}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/greyscale/output50.jpg}
+	    \caption{k = 50: 31.2 KB}
+	    \label{fig:50_3}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/greyscale/output100.jpg}
+	    \caption{k = 100: 31.3 KB}
+	    \label{fig:100_3}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/greyscale/output200.jpg}
+	    \caption{k = 150: 31.5 KB}
+	    \label{fig:200_3}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/greyscale/output500.jpg}
+	    \caption{k = 150: 31.6 KB}
+	    \label{fig:500_3}
+	\end{subfigure}
+	\caption{Comparison of the original image and the reconstructed images for greyscale.png}
+    \label{fig:images}
+\end{figure}
+\newpage
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/panda/panda.jpg}
+	    \caption{Original Image: 124.8 KB}
+	    \label{fig:original4}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/panda/output5.jpg}
+	    \caption{k = 5: 32.6 KB}
+	    \label{fig:5_4}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/panda/output10.jpg}
+	    \caption{k = 10: 38.7 KB}
+	    \label{fig:10_4}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/panda/output20.jpg}
+	    \caption{k = 20: 44.3 KB}
+	    \label{fig:20_4}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/panda/output50.jpg}
+	    \caption{k = 50: 52 KB}
+	    \label{fig:50_4}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/panda/output100.jpg}
+	    \caption{k = 100: 56.1 KB}
+	    \label{fig:100_4}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/panda/output200.jpg}
+	    \caption{k = 150: 55.6 KB}
+	    \label{fig:200_4}
+	\end{subfigure}
+	\begin{subfigure}[h]{0.35\textwidth}
+	    \includegraphics[width=\textwidth]{figs/panda/output400.jpg}
+	    \caption{k = 150: 57.2 KB}
+	    \label{fig:400_4}
+	\end{subfigure}
+	\caption{Comparison of the original image and the reconstructed images for panda.jpg}
+    \label{fig:images}
+\end{figure}
+\newpage
+
+\section{Conclusion}
+This project successfully implements a pure C program for image compression using the Truncated SVD. The method is shown to be significantly faster in terms of computation complexity than a full SVD, while the error analysis and figures confirm that a low-rank approximation ($k \ll n$) can effectively capture the majority of an image's content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+
+\end{document}
