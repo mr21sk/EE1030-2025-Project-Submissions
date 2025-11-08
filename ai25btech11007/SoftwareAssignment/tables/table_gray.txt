@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Parameter} & \textbf{gray.jpeg} & \textbf{Values} \\ \hline
+k = 5   & Frobenius Error & 8.9523 \\
+        & Compression Ratio & 16.12$\times$ \\ \hline
+k = 20  & Frobenius Error & 4.5018 \\
+        & Compression Ratio & 3.61$\times$ \\ \hline
+k = 50  & Frobenius Error & 1.9932 \\
+        & Compression Ratio & 1.48$\times$ \\ \hline
+k = 100 & Frobenius Error & 1.0675 \\
+        & Compression Ratio & 0.74$\times$ \\ \hline
+\end{tabular}
+\caption{Vertical table showing $k$ values, Frobenius errors, and compression ratios for \texttt{gray.jpeg}.}
+\label{tab:gray_vertical}
+\end{table}
+

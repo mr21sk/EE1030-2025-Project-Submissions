@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Parameter} & \textbf{einstein.jpeg} & \textbf{Values} \\ \hline
+k = 5   & Frobenius Error & 12.3478 \\
+        & Compression Ratio & 15.35$\times$ \\ \hline
+k = 20  & Frobenius Error & 6.1295 \\
+        & Compression Ratio & 3.57$\times$ \\ \hline
+k = 50  & Frobenius Error & 2.4928 \\
+        & Compression Ratio & 1.45$\times$ \\ \hline
+k = 100 & Frobenius Error & 1.3085 \\
+        & Compression Ratio & 0.73$\times$ \\ \hline
+\end{tabular}
+\caption{Vertical table showing $k$ values, errors, and compression ratios for \texttt{einstein.jpeg}.}
+\label{tab:einstein_vertical}
+\end{table}
