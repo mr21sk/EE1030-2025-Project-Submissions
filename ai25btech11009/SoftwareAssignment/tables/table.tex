@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\begin{center}
+\textbf{Frobenius Errors for Reconstructed Images}
+\end{center}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|l|r|}
+\hline
+\textbf{Image Type} & \textbf{Index} & \textbf{k Value} & \textbf{File Name} & \textbf{Frobenius Error} \\
+\hline
+Einstein  & 1 & 5   & recon\_1\_5.pgm   & 4713.3385 \\
+          & 1 & 20  & recon\_1\_20.pgm  & 2126.4391 \\
+          & 1 & 50  & recon\_1\_50.pgm  & 880.3512  \\
+          & 1 & 100 & recon\_1\_100.pgm & 164.7818  \\
+\hline
+Globe     & 2 & 5   & recon\_2\_5.pgm   & 20703.8928 \\
+          & 2 & 20  & recon\_2\_20.pgm  & 10633.9230 \\
+          & 2 & 50  & recon\_2\_50.pgm  & 6185.2135  \\
+          & 2 & 100 & recon\_2\_100.pgm & 3672.6686  \\
+\hline
+Greyscale & 3 & 5   & recon\_3\_5.pgm   & 11155.9200 \\
+          & 3 & 20  & recon\_3\_20.pgm  & 3819.3296  \\
+          & 3 & 50  & recon\_3\_50.pgm  & 1190.4284  \\
+          & 3 & 100 & recon\_3\_100.pgm & 572.3620   \\
+\hline
+\end{tabular}
+\end{table}
+
+\end{document}
