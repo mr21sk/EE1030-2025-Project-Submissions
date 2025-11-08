@@ -1,0 +1,35 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{amsmath}
+
+\begin{document}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Compression Level ($k$)} & 
+$\|A - A_k\|_F$ & 
+$\dfrac{\|A - A_k\|_F}{\|A\|_F}$ \\ 
+\hline
+5  & 4713.58 & 0.152  \\ 
+\hline
+10 & 3249.14 & 0.105  \\ 
+\hline
+20 & 2126.55 & 0.0688 \\ 
+\hline
+50 & 880.50  & 0.0285 \\ 
+\hline
+\end{tabular}
+\caption{Error analysis using Frobenius norm for different values of $k$. 
+Here, $\|A - A_k\|_F$ represents the Frobenius reconstruction error, and 
+$\frac{\|A - A_k\|_F}{\|A\|_F}$ denotes the relative error.}
+\label{tab:error_analysis}
+\end{table}
+
+\end{document}
