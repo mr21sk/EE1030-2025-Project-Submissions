@@ -1,0 +1,206 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\author{Vaishnavi Ramkrishna A-ee25btech11059}
+
+\title{Image Compression Software Using Truncated SVD}
+
+\begin{document}
+\maketitle
+
+
+
+\section{Singular Value Decomposition(SVD)}
+Let $A\in\mathbb{R}^{m\times n}$ be a real matrix with rank $r$. The SVD of $A$ writes it as
+\begin{equation}
+A = U\Sigma V^T,
+\end{equation}
+where
+\begin{itemize}
+\item $U\in\mathbb{R}^{m\times m}$ is orthogonal . Columns $u_i$ are the left singular vectors.
+\item $V\in\mathbb{R}^{n\times n}$ is orthogonal . Columns $v_i$ are the right singular vectors.
+\item $\Sigma\in\mathbb{R}^{m\times n}$ is diagonal with nonnegative entries $\sigma_1\ge\sigma_2\ge\dots\ge\sigma_r>0$ on the main diagonal; these are the singular values.
+\end{itemize}
+
+
+Because $\Sigma$ is diagonal, we can write the matrix as a sum of rank-one matrices:
+\begin{equation}\label{eq:rank1sum}
+A = \sum_{i=1}^r \sigma_i u_i v_i^T.
+\end{equation}
+
+
+\section{Truncated SVD and low-rank approximation}
+If we keep only the largest $k$ singular values and corresponding singular vectors ($k<r$), we obtain the rank-$k$ approximation
+\begin{equation}
+A_k = \sum_{i=1}^k \sigma_i u_i v_i^T = U_k \Sigma_k V_k^T,
+\end{equation}
+where $U_k\in\mathbb{R}^{m\times k}$ contains the first $k$ left singular vectors, $V_k\in\mathbb{R}^{n\times k}$ contains the first $k$ right singular vectors, and $\Sigma_k\in\mathbb{R}^{k\times k}$ is diagonal with the top $k$ singular values.
+
+\section{Summary of Professer Strang's Video}
+\begin{enumerate}
+\item VD decomposes any matrix $A$ into three components: $A = U\Sigma V^{T}$, where $U$ and $V$ are orthogonal matrices containing left and right singular vectors, and $\Sigma$ is a diagonal matrix with singular values in descending order.
+\item Professer Strang emphasizes that SVD reveals the fundamental geometry of a linear transformation.
+\item The orthogonal matrices $U$ and $V$ represent rotations/reflections, while $\Sigma$ represents scaling along principal axes.
+\item the singular values indicate the importance of different components. By keeping only the top $k$ singular values, we can approximate the original matrix effectively  
+\end{enumerate}
+
+
+\section{Idea Behind Power Iteration}
+The key idea is based on the relationship between the eigen-decomposition of \( A^T A \) and the SVD of \( A \):
+\[
+A^T A v_i = \sigma_i^2 v_i.
+\]
+That is, the right singular vectors of \( A \) are the eigenvectors of \( A^T A \), and the singular values are the square roots of its eigenvalues.
+
+Power Iteration finds the dominant eigenvector (corresponding to the largest eigenvalue) of a matrix by repeatedly multiplying a random vector by the matrix and normalizing:
+\[
+v^{(k+1)} = \frac{A^T A v^{(k)}}{\|A^T A v^{(k)}\|}.
+\]
+After several iterations, \( v^{(k)} \) converges to the eigenvector associated with the largest eigenvalue.
+
+\section{Algorithm Steps}
+For each singular component to be extracted:
+
+\begin{enumerate}
+    \item \textbf{Compute} \( M = A^T A \).
+    \item \textbf{Initialize} a random vector \( v \) (e.g., \( v = [1, 0, 0, \ldots]^T \)).
+    \item \textbf{Repeat for several iterations (power iteration):}
+    \[
+    v \leftarrow \frac{M v}{\|M v\|}.
+    \]
+    This process converges to the dominant right singular vector \( v_1 \).
+    In the C code the iterations is performed 50 times which is sufficient to give the accurate right singular vector
+    \item \textbf{Compute the corresponding singular value:}
+    \[
+    \sigma_1 = \|A v_1\|.
+    \]
+    \item \textbf{Compute the left singular vector:}
+    \[
+    u_1 = \frac{A v_1}{\|A v_1\|}.
+    \]
+    \item \textbf{Subtract the rank-1 component from \( A \):}
+    \[
+    A \leftarrow A - \sigma_1 u_1 v_1^T.
+    \]
+    This removes the contribution of the first singular direction so that the next iteration finds the next dominant one.
+\end{enumerate}
+
+The process is repeated for the desired number of singular components \( k \).
+For each component \( i = 1, 2, \ldots, k \):
+\[
+v_i = \text{dominant eigenvector of } A^T A ,\\
+u_i = \frac{A v_i}{\|A v_i\|}, \\
+\sigma_i = \|A v_i\|, \\
+A \leftarrow A - \sigma_i u_i v_i^T.
+\]
+Thus, the approximate reconstruction after \( k \) iterations is
+\[
+A_k = \sum_{i=1}^{k} \sigma_i u_i v_i^T.
+\]
+\input{tables/table1.tex}
+\input{tables/table2.tex}
+
+
+\section{Advantages of Power Iteration SVD}
+\begin{itemize}
+    \item \textbf{Computationally Efficient:} Avoids the full decomposition; ideal for large or sparse matrices.
+    \item \textbf{Memory Efficient:} Requires only matrix-vector multiplications and a few vectors in memory.
+    \item \textbf{Numerically Stable:} Power iteration naturally amplifies the dominant direction and suppresses noise.
+    \item \textbf{Customizable Accuracy:} The number of iterations and components \( k \) can be chosen based on the required precision.
+    \item \textbf{Useful in Image Compression:} By keeping only top \( k \) singular components, one can reconstruct an image with reduced storage but visually similar quality.
+\end{itemize}
+
+
+
+\section{Output Images}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/einstein5.png}
+    
+    \label{Sample fig1k=5}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/einstein20.png}
+    
+    \label{Sample fig1k=20}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/einstein50.png}
+   
+    \label{Sample fig1k=50}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/einstein100.png}
+    
+    \label{Sample fig1k=100}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/globe5.png}
+    
+    \label{Sample fig25}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/globe20.png}
+    
+    \label{Sample fig220}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/globe50.png}
+   
+    \label{Sample fig250}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/globe100.png}
+
+    \label{Sample fig2100}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/greyscale5.png}
+ 
+    \label{Sample fig35}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/greyscale20.png}
+    
+    \label{Sample fig320}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/greyscale50.png}
+
+    \label{Sample fig350} 
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/greyscale100.png}
+   
+    \label{Sample fig3 k=100}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
