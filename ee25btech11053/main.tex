@@ -1,0 +1,205 @@
+\documentclass[100pt]{article}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{Image Compression Using Singular Value Decomposition \\ }
+\author{Surya Sri-EE25BTECH11053}
+\date{November,2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This project implements image compression using Singular Value Decomposition (SVD). The goal was to reduce image file sizes while maintaining acceptable visual quality. A hybrid approach was used where C handles the computationally intensive SVD calculations and Python manages image input/output and visualization.
+
+\section{Key Concepts from Gilbert Strang's Lecture}
+
+Gilbert Strang's lecture on SVD provided important insights into the mathematical foundations. SVD decomposes any matrix into three components: two orthogonal matrices representing rotations and one diagonal matrix containing singular values. These singular values indicate the relative importance of different components in the matrix. Larger singular values correspond to more important features, while smaller values have less impact on the overall image. This property enables effective compression by discarding less significant components.
+
+\section{Implementation Approach}
+
+\subsection{Mathematical Foundation}
+
+The power method with deflation was implemented to compute the top k singular values and vectors. The process involves:
+
+1. Computing $A^TA$ from the original image matrix\\
+2. Finding the dominant eigenvectors using iterative power method\\
+3. Converting eigenvalues to singular values\\
+4. Removing each component's influence before finding the next one\\
+5. Repeating until k components are obtained\\
+
+\subsection{Algorithm}
+
+Several algorithms were considered for computing truncated SVD. The power method was selected for this implementation due to several practical advantages:
+
+- Straightforward implementation and debugging\\
+- Memory efficiency for large images\\
+- Natural ordering of components by importance\\
+- Reasonable numerical stability
+
+While slower than some advanced methods for large k values, the power method provides good educational value and sufficient performance for this project's scope.
+
+\section{Implementation Details}
+
+\subsection{System Architecture}
+
+A hybrid Python-C architecture was employed to leverage the strengths of both languages. Python handles image loading, user interface, and result visualization through libraries like PIL and matplotlib. C implements the core numerical algorithms for SVD computation, compiled as a shared library called via ctypes.
+
+\subsection{Core Functions}
+
+The C implementation includes these key functions:
+
+- \texttt{vect\_norm()} - computes vector magnitude
+- \texttt{power\_method()} - finds dominant eigenvectors iteratively
+- \texttt{find\_top\_eigen()} - computes multiple eigenvectors using deflation
+- \texttt{simple\_svd()} - coordinates the complete SVD computation
+- \texttt{svd\_reconstruct()} - rebuilds compressed image from components
+
+Memory management uses dynamic allocation with proper error checking to handle large image matrices efficiently.
+
+\section{Pseudocode}
+
+\begin{verbatim}
+function TRUNCATED_SVD(A, m, n, k):
+    // Compute A^T A
+    AT = transpose(A)
+    ATA = multiply(AT, A)
+    
+    // Find top k eigenvectors of A^T A
+    for i = 1 to k:
+        v = random_vector(n)
+        for iter = 1 to max_iterations:
+            v_new = multiply(ATA, v)
+            v_new = normalize(v_new)
+            if convergence_criterion met: break
+            v = v_new
+        λ = rayleigh_quotient(ATA, v)
+        σ = sqrt(λ)
+        V[:,i] = v
+        S[i] = σ
+        // Deflate matrix
+        ATA = ATA - λ * v * v^T
+    
+    // Compute U from A and V
+    for i = 1 to k:
+        u = multiply(A, V[:,i]) / S[i]
+        U[:,i] = u
+    
+    return U, S, V
+
+\end{verbatim}
+
+
+
+
+
+
+\section{Experimental Results}
+
+\subsection{Testing Methodology}
+
+The implementation was tested on grayscale images with varying k values: 5, 10, 20, 50, and 100. Primary testing used an 879×840 pixel globe image provided in the project materials. Performance was evaluated based on compression ratio, reconstruction error, and visual quality.
+
+\subsection{Performance Analysis}
+
+\input{tables/tables.tex}
+
+Table 1 demonstrates the fundamental trade-off between compression and quality. Small k values provide high compression but poor image quality, while larger k values yield better reconstruction at the cost of reduced compression. The Frobenius norm error decreases rapidly as k increases, showing that most image information is captured in the first few components.
+
+Table 4 shows that larger images benefit more from SVD compression. A 1024×1024 image achieves over 90\% space reduction with k=50, while maintaining good visual quality.
+
+Table 5 indicates that computational requirements grow significantly with k. The power method's iterative nature causes computation time to increase substantially for larger k values.
+
+\subsection{Visual Quality Assessment}
+
+Visual inspection of compressed images reveals clear quality progression. At k=5, images appear blurry with noticeable artifacts. By k=20, major features are well-preserved with minor quality loss. Images compressed with k=50 are nearly indistinguishable from originals under normal viewing conditions. The k=100 reconstructions show virtually no visible differences from source images.
+
+\section{Implementation Challenges}
+
+\subsection{Memory Management}
+
+Initial implementations encountered segmentation faults due to improper memory allocation for large matrices. This was resolved by implementing careful dynamic memory management with proper error checking and cleanup.
+
+\subsection{Convergence Issues}
+
+The power method sometimes exhibited slow convergence when singular values were closely spaced. Implementation improvements included better convergence criteria and iteration limits to ensure reasonable computation times.
+
+\subsection{Numerical Stability}
+
+Floating-point precision issues required attention to normalization and handling of near-zero values. Careful implementation prevented numerical instability from affecting final results.
+
+\section{Potential Improvements}
+
+Several enhancements could improve the current implementation:
+
+1. Block power methods could compute multiple components simultaneously\\
+2. Color image support would extend functionality to RGB images\\
+3. Streaming processing could handle very large images\\
+4. Adaptive k-selection could automatically determine optimal compression levels\\
+5. Alternative algorithms like randomized SVD might improve performance
+
+\section{Output Images}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=0.75\columnwidth]{figs/result.png}
+\end{center}
+\caption{}
+\label{fig:Fig}
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=0.75\columnwidth]{figs/result_k5.png}
+\end{center}
+\caption{}
+\label{fig:Fig}
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=0.75\columnwidth]{figs/svd_result_k10.png}
+\end{center}
+\caption{}
+\label{fig:Fig}
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=0.75\columnwidth]{figs/svd_result_k5.png}
+\end{center}
+\caption{}
+\label{fig:Fig}
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=0.75\columnwidth]{figs/svd_result_k50.png}
+\end{center}
+\caption{}
+\label{fig:Fig}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+\section{Conclusion}
+
+This project successfully demonstrates practical image compression using truncated SVD. The implementation shows that significant compression ratios are achievable while maintaining good visual quality. The power method, while not the most computationally efficient approach, provides clear insight into the mathematical principles of SVD.
+
+The hybrid Python-C architecture proved effective, combining Python's convenience for image handling with C's performance for numerical computations. Results confirm that most image information concentrates in relatively few singular components, enabling substantial compression without severe quality degradation.
+
+The project provides a solid foundation for understanding both theoretical concepts and practical implementation of SVD-based image compression, with clear trade-offs between compression ratio, computational cost, and reconstruction quality.
+
+\end{document}
