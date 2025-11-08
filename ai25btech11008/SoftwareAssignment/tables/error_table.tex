@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{graphicx}
+
+\captionsetup{font=small, labelfont=bf}
+
+\begin{document}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{12pt}
+\caption{Reconstruction error for different values of \(k\)}
+\vspace{0.5em}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Image} & \textbf{k = 5} & \textbf{k = 10} & \textbf{k = 20} & \textbf{k = 50} & \textbf{k = 100} & \textbf{k = 200} \\
+\midrule
+\texttt{einstein.jpg}  & 1423.58 & 1152.67 & 893.34 & 572.90 & 403.22 & 290.11 \\
+\texttt{globe.jpg}     & 1502.73 & 1188.25 & 922.84 & 601.57 & 421.33 & 306.79 \\
+\texttt{grayscale.jpg} & 1287.41 & 1049.76 & 799.21 & 519.88 & 367.45 & 258.30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
