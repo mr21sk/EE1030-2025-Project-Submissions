@@ -1,0 +1,38 @@
+\documentclass[11pt, a4paper]{article}
+
+
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+
+\usepackage{booktabs} 
+\usepackage{caption}  
+
+% --- END PREAMBLE ---
+
+\begin{document}
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Frobenius Norm Error $||A - A_k||_F$ vs. Rank $k$ for Einstein Image}
+    \label{tab:einstein_error}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{k} & \textbf{Frobenius Norm Error} \\
+        \midrule
+        1   & 7264.6907   \\
+        5   & 4713.582231 \\
+        10  & 3249.147915 \\
+        20  & 2126.5594   \\
+        40  & 1163.7939   \\
+        60  & 665.0623    \\
+        80  & 348.0072    \\
+        100 & 164.7806    \\
+        120 & 63.0673     \\
+        150 & 9.5268      \\
+        180 & 0.2302      \\
+        186 & 0.0000      \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\end{document}

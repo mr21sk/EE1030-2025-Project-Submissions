@@ -1,0 +1,1074 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.7.29)  8 NOV 2025 18:47
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**report.tex
+(./report.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-01-16>
+(/usr/share/texlive/texmf-dist/tex/latex/base/report.cls
+Document Class: report 2022/07/02 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo
+File: size11.clo 2022/07/02 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count185
+\c@chapter=\count186
+\c@section=\count187
+\c@subsection=\count188
+\c@subsubsection=\count189
+\c@paragraph=\count190
+\c@subparagraph=\count191
+\c@figure=\count192
+\c@table=\count193
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+)
+(/usr/share/texlive/texmf-dist/tex/latex/outline/outline.sty
+Package: outline 2002/08/23 Simple Outline Package
+\c@@outlndepth=\count194
+\@outlndepth=\count195
+\c@outlni=\count196
+\c@outlnii=\count197
+\c@outlniii=\count198
+\c@outlniv=\count199
+\c@outlnv=\count266
+\c@outlnvi=\count267
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pmgraph/pmgraph.sty
+\@dimenA=\dimen141
+\@dimenB=\dimen142
+\@dimenC=\dimen143
+\@dimenD=\dimen144
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2022/06/12 v2.14 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1357.
+Package xcolor Info: Model `RGB' extended on input line 1369.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1371.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\enitkv@toks@=\toks16
+\labelindent=\skip50
+\enit@outerparindent=\dimen145
+\enit@toks=\toks17
+\enit@inbox=\box51
+\enit@count@id=\count268
+\enitdp@description=\count269
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2022-11-13 v7.00u Hypertext links for LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2020-05-10 v1.25 LaTeX kernel commands for general use (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2022-05-17 v2.50 Cross-referencing by name of section
+
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count270
+)
+\@linkdim=\dimen146
+\Hy@linkcounter=\count271
+\Hy@pagecounter=\count272
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2022-11-13 v7.00u Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)
+\Hy@SavedSpaceFactor=\count273
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2022-11-13 v7.00u Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4162.
+Package hyperref Info: Link nesting OFF on input line 4167.
+Package hyperref Info: Hyper index ON on input line 4170.
+Package hyperref Info: Plain pages OFF on input line 4177.
+Package hyperref Info: Backreferencing OFF on input line 4182.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4410.
+\c@Hy@tempcnt=\count274
+
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip16
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4748.
+\XeTeXLinkMargin=\dimen147
+
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count275
+\Field@Width=\dimen148
+\Fld@charsize=\dimen149
+Package hyperref Info: Hyper figures OFF on input line 6027.
+Package hyperref Info: Link nesting OFF on input line 6032.
+Package hyperref Info: Hyper index ON on input line 6035.
+Package hyperref Info: backreferencing OFF on input line 6042.
+Package hyperref Info: Link coloring OFF on input line 6047.
+Package hyperref Info: Link coloring with OCG OFF on input line 6052.
+Package hyperref Info: PDF/A mode OFF on input line 6057.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count276
+\c@Item=\count277
+\c@Hfootnote=\count278
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2022-11-13 v7.00u Hyperref driver for pdfTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count279
+\c@bookmark@seq@number=\count280
+
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip51
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2022/04/08 v2.17n AMS math features
+\@mathmargin=\skip52
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks19
+\ex@=\dimen150
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen151
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count281
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count282
+\leftroot@=\count283
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count284
+\DOTSCASE@=\count285
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box52
+\strutbox@=\box53
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen152
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count286
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count287
+\dotsspace@=\muskip17
+\c@parentequation=\count288
+\dspbrk@lvl=\count289
+\tag@help=\toks20
+\row@=\count290
+\column@=\count291
+\maxfields@=\count292
+\andhelp@=\toks21
+\eqnshift@=\dimen153
+\alignsep@=\dimen154
+\tagshift@=\dimen155
+\tagwidth@=\dimen156
+\totwidth@=\dimen157
+\lineht@=\dimen158
+\@envbody=\toks22
+\multlinegap=\skip53
+\multlinetaggap=\skip54
+\mathdisplay@stack=\toks23
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2022/03/01 v3.6b Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2022/03/17 v2.3b caption3 kernel (AR)
+\caption@tempdima=\dimen159
+\captionmargin=\dimen160
+\caption@leftmargin=\dimen161
+\caption@rightmargin=\dimen162
+\caption@width=\dimen163
+\caption@indent=\dimen164
+\caption@parindent=\dimen165
+\caption@hangindent=\dimen166
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count293
+\c@continuedfloat=\count294
+Package caption Info: hyperref package is loaded.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen167
+\lightrulewidth=\dimen168
+\cmidrulewidth=\dimen169
+\belowrulesep=\dimen170
+\belowbottomsep=\dimen171
+\aboverulesep=\dimen172
+\abovetopsep=\dimen173
+\cmidrulesep=\dimen174
+\cmidrulekern=\dimen175
+\defaultaddspace=\dimen176
+\@cmidla=\count295
+\@cmidlb=\count296
+\@aboverulesep=\dimen177
+\@belowrulesep=\dimen178
+\@thisruleclass=\count297
+\@lastruleclass=\count298
+\@thisrulewidth=\dimen179
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+)
+\Gin@req@height=\dimen180
+\Gin@req@width=\dimen181
+)
+(/usr/share/texlive/texmf-dist/tex/generic/ulem/ulem.sty
+\UL@box=\box54
+\UL@hyphenbox=\box55
+\UL@skip=\skip55
+\UL@hook=\toks24
+\UL@height=\dimen182
+\UL@pe=\count299
+\UL@pixel=\dimen183
+\ULC@box=\box56
+Package: ulem 2019/11/18
+\ULdepth=\dimen184
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count300
+\l__pdf_internal_box=\box57
+)
+No file report.aux.
+\openout1 = `report.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count301
+\scratchdimen=\dimen185
+\scratchbox=\box58
+\nofMPsegments=\count302
+\nofMParguments=\count303
+\everyMPshowfont=\toks25
+\MPscratchCnt=\count304
+\MPscratchDim=\dimen186
+\MPnumerator=\count305
+\makeMPintoPDFobject=\count306
+\everyMPtoPDFconversion=\toks26
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+
+(/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+)
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring OFF on input line 25.
+\@outlinefile=\write3
+\openout3 = `report.out'.
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+
+[1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+No file report.toc.
+\tf@toc=\write4
+\openout4 = `report.toc'.
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.29 \newpage
+              [1
+
+]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 62.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 62.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 62.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 62.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 62.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\Sigma' on input line 62.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 62.
+
+[2]
+! Undefined control sequence.
+l.97      \beginZ
+                 á{itemize}
+? R
+OK, entering \nonstopmode...
+
+! LaTeX Error: \begin{enumerate} on input line 92 ended by \end{itemize}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.100  \end{itemize}
+                    
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+! LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.102      \item \textbf
+                        {Lanczos Bidiagonalization: }This the professional m...
+
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Underfull \hbox (badness 10000) detected at line 102
+[][]
+ []
+
+[3]
+
+! LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.104  \item \textbf
+                    {Randomized SVD:}This is a probabilistic approach for fi...
+
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Underfull \hbox (badness 10000) detected at line 104
+[][]
+ []
+
+
+! LaTeX Error: Lonely \item--perhaps a missing list environment.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.106  \item \textbf
+                    {Golub-Kahan-Reinsch: }This is the industry standard met...
+
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Underfull \hbox (badness 10000) detected at line 106
+[][]
+ []
+
+! Undefined control sequence.
+\enit@endenumerate ->\enit@after 
+                                 \endlist \ifx \enit@series \relax \else \if...
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\enit@endenumerate ...\else \ifnum \enit@resuming 
+                                                  =\@ne \enit@setresumekeys ...
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Missing number, treated as zero.
+<to be read again> 
+                   =
+l.109 \end{enumerate}
+                     
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+
+! Undefined control sequence.
+\enit@setresumekeys ...xpandafter {\enit@savekeys 
+                                                  }\xdef \enit@afterlist {#2...
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\enit@setresumekeys ...it@toks }\ifnum \enit@type 
+                                                  =\z@ #3\def \enit@noexcs {...
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Missing number, treated as zero.
+<to be read again> 
+                   =
+l.109 \end{enumerate}
+                     
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+
+! Undefined control sequence.
+<argument> enit@resume@series@\enit@series 
+                                           
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\enit@setresumekeys ...me@#1}{\csname c@\@listctr 
+                                                  \endcsname \the \csname c@...
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\enit@setresumekeys ...e \the \csname c@\@listctr 
+                                                  \endcsname }\fi }
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! You can't use `\relax' after \the.
+<recently read> \c@ 
+                    
+l.109 \end{enumerate}
+                     
+I'm forgetting what you said and using zero instead.
+
+! Undefined control sequence.
+\enit@endenumerate ...t \fi \ifnum \enit@resuming 
+                                                  =\thr@@ \enit@setresumekey...
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Missing number, treated as zero.
+<to be read again> 
+                   =
+l.109 \end{enumerate}
+                     
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+
+! Undefined control sequence.
+\enit@setresumekeys ...xpandafter {\enit@savekeys 
+                                                  }\xdef \enit@afterlist {#2...
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\enit@setresumekeys ...it@toks }\ifnum \enit@type 
+                                                  =\z@ #3\def \enit@noexcs {...
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Missing number, treated as zero.
+<to be read again> 
+                   =
+l.109 \end{enumerate}
+                     
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+
+! Undefined control sequence.
+\enit@setresumekeys ...me@#1}{\csname c@\@listctr 
+                                                  \endcsname \the \csname c@...
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\enit@setresumekeys ...e \the \csname c@\@listctr 
+                                                  \endcsname }\fi }
+l.109 \end{enumerate}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! You can't use `\relax' after \the.
+<recently read> \c@ 
+                    
+l.109 \end{enumerate}
+                     
+I'm forgetting what you said and using zero instead.
+
+
+! LaTeX Error: \begin{document} ended by \end{enumerate}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.109 \end{enumerate}
+                     
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+! Extra \endgroup.
+<recently read> \endgroup 
+                          
+l.109 \end{enumerate}
+                     
+Things are pretty mixed up, but I think the worst is over.
+
+[4] [5] [6] [7] [8]
+<figs/einsteink1.jpg, id=76, 186.6975pt x 182.6825pt>
+File: figs/einsteink1.jpg Graphic file (type jpg)
+<use figs/einsteink1.jpg>
+Package pdftex.def Info: figs/einsteink1.jpg  used on input line 362.
+(pdftex.def)             Requested size: 126.83426pt x 124.10536pt.
+<figs/einsteink5.jpg, id=77, 186.6975pt x 182.6825pt>
+File: figs/einsteink5.jpg Graphic file (type jpg)
+<use figs/einsteink5.jpg>
+Package pdftex.def Info: figs/einsteink5.jpg  used on input line 369.
+(pdftex.def)             Requested size: 126.83426pt x 124.10536pt.
+<figs/einsteink10.jpg, id=78, 186.6975pt x 182.6825pt>
+File: figs/einsteink10.jpg Graphic file (type jpg)
+<use figs/einsteink10.jpg>
+Package pdftex.def Info: figs/einsteink10.jpg  used on input line 376.
+(pdftex.def)             Requested size: 126.83426pt x 124.10536pt.
+<figs/einsteink20.jpg, id=79, 186.6975pt x 182.6825pt>
+File: figs/einsteink20.jpg Graphic file (type jpg)
+<use figs/einsteink20.jpg>
+Package pdftex.def Info: figs/einsteink20.jpg  used on input line 387.
+(pdftex.def)             Requested size: 126.83426pt x 124.10536pt.
+<figs/einsteink40.jpg, id=80, 186.6975pt x 182.6825pt>
+File: figs/einsteink40.jpg Graphic file (type jpg)
+<use figs/einsteink40.jpg>
+Package pdftex.def Info: figs/einsteink40.jpg  used on input line 394.
+(pdftex.def)             Requested size: 126.83426pt x 124.10536pt.
+<figs/einsteink100.jpg, id=81, 186.6975pt x 182.6825pt>
+File: figs/einsteink100.jpg Graphic file (type jpg)
+<use figs/einsteink100.jpg>
+Package pdftex.def Info: figs/einsteink100.jpg  used on input line 401.
+(pdftex.def)             Requested size: 126.83426pt x 124.10536pt.
+
+Underfull \hbox (badness 6188) in paragraph at lines 401--401
+[]\OT1/cmr/m/n/10.95 Figure 7: |Ein-stein with
+ []
+
+<figs/einstein120.jpg, id=82, 186.6975pt x 182.6825pt>
+File: figs/einstein120.jpg Graphic file (type jpg)
+<use figs/einstein120.jpg>
+Package pdftex.def Info: figs/einstein120.jpg  used on input line 411.
+(pdftex.def)             Requested size: 126.83426pt x 124.10536pt.
+
+Underfull \hbox (badness 6188) in paragraph at lines 411--411
+[]\OT1/cmr/m/n/10.95 Figure 8: |Ein-stein with
+ []
+
+<figs/einsteink180.jpg, id=83, 186.6975pt x 182.6825pt>
+File: figs/einsteink180.jpg Graphic file (type jpg)
+<use figs/einsteink180.jpg>
+Package pdftex.def Info: figs/einsteink180.jpg  used on input line 418.
+(pdftex.def)             Requested size: 126.83426pt x 124.10536pt.
+
+Underfull \hbox (badness 6188) in paragraph at lines 418--418
+[]\OT1/cmr/m/n/10.95 Figure 9: |Ein-stein with
+ []
+
+<figs/einstein182.jpg, id=84, 186.6975pt x 182.6825pt>
+File: figs/einstein182.jpg Graphic file (type jpg)
+<use figs/einstein182.jpg>
+Package pdftex.def Info: figs/einstein182.jpg  used on input line 426.
+(pdftex.def)             Requested size: 126.83426pt x 124.10536pt.
+
+Underfull \hbox (badness 3302) in paragraph at lines 426--426
+[]\OT1/cmr/m/n/10.95 Figure 10: |Ein-stein with
+ []
+
+<figs/globek1.jpg, id=85, 843.15pt x 882.29625pt>
+File: figs/globek1.jpg Graphic file (type jpg)
+<use figs/globek1.jpg>
+Package pdftex.def Info: figs/globek1.jpg  used on input line 478.
+(pdftex.def)             Requested size: 126.83426pt x 132.71568pt.
+<figs/globek5.jpg, id=86, 843.15pt x 882.29625pt>
+File: figs/globek5.jpg Graphic file (type jpg)
+<use figs/globek5.jpg>
+Package pdftex.def Info: figs/globek5.jpg  used on input line 485.
+(pdftex.def)             Requested size: 126.83426pt x 132.71568pt.
+<figs/globek10.jpg, id=87, 843.15pt x 882.29625pt>
+File: figs/globek10.jpg Graphic file (type jpg)
+<use figs/globek10.jpg>
+Package pdftex.def Info: figs/globek10.jpg  used on input line 492.
+(pdftex.def)             Requested size: 126.83426pt x 132.71568pt.
+<figs/globek50.jpg, id=88, 843.15pt x 882.29625pt>
+File: figs/globek50.jpg Graphic file (type jpg)
+<use figs/globek50.jpg>
+Package pdftex.def Info: figs/globek50.jpg  used on input line 502.
+(pdftex.def)             Requested size: 126.83426pt x 132.71568pt.
+<figs/globek100.jpg, id=89, 843.15pt x 882.29625pt>
+File: figs/globek100.jpg Graphic file (type jpg)
+<use figs/globek100.jpg>
+Package pdftex.def Info: figs/globek100.jpg  used on input line 510.
+(pdftex.def)             Requested size: 126.83426pt x 132.71568pt.
+<figs/globek200.jpg, id=90, 843.15pt x 882.29625pt>
+File: figs/globek200.jpg Graphic file (type jpg)
+<use figs/globek200.jpg>
+Package pdftex.def Info: figs/globek200.jpg  used on input line 517.
+(pdftex.def)             Requested size: 126.83426pt x 132.71568pt.
+<figs/globek500.jpg, id=91, 843.15pt x 882.29625pt>
+File: figs/globek500.jpg Graphic file (type jpg)
+<use figs/globek500.jpg>
+Package pdftex.def Info: figs/globek500.jpg  used on input line 527.
+(pdftex.def)             Requested size: 126.83426pt x 132.71568pt.
+<figs/globek800.jpg, id=92, 843.15pt x 882.29625pt>
+File: figs/globek800.jpg Graphic file (type jpg)
+<use figs/globek800.jpg>
+Package pdftex.def Info: figs/globek800.jpg  used on input line 534.
+(pdftex.def)             Requested size: 126.83426pt x 132.71568pt.
+<figs/globek840.jpg, id=93, 843.15pt x 882.29625pt>
+File: figs/globek840.jpg Graphic file (type jpg)
+<use figs/globek840.jpg>
+Package pdftex.def Info: figs/globek840.jpg  used on input line 542.
+(pdftex.def)             Requested size: 126.83426pt x 132.71568pt.
+<figs/greyk1.png, id=94, 1027.84pt x 1027.84pt>
+File: figs/greyk1.png Graphic file (type png)
+<use figs/greyk1.png>
+Package pdftex.def Info: figs/greyk1.png  used on input line 595.
+(pdftex.def)             Requested size: 126.83426pt x 126.8329pt.
+
+Underfull \hbox (badness 1147) in paragraph at lines 595--595
+[]\OT1/cmr/m/n/10.95 Figure 22: |Greyscale with
+ []
+
+<figs/greyk2.png, id=95, 1027.84pt x 1027.84pt>
+File: figs/greyk2.png Graphic file (type png)
+<use figs/greyk2.png>
+Package pdftex.def Info: figs/greyk2.png  used on input line 602.
+(pdftex.def)             Requested size: 126.83426pt x 126.8329pt.
+
+Underfull \hbox (badness 1147) in paragraph at lines 602--602
+[]\OT1/cmr/m/n/10.95 Figure 23: |Greyscale with
+ []
+
+<figs/greyk5.png, id=96, 1027.84pt x 1027.84pt>
+File: figs/greyk5.png Graphic file (type png)
+<use figs/greyk5.png>
+Package pdftex.def Info: figs/greyk5.png  used on input line 609.
+(pdftex.def)             Requested size: 126.83426pt x 126.8329pt.
+
+Underfull \hbox (badness 1147) in paragraph at lines 609--609
+[]\OT1/cmr/m/n/10.95 Figure 24: |Greyscale with
+ []
+
+<figs/greyk10.png, id=97, 1027.84pt x 1027.84pt>
+File: figs/greyk10.png Graphic file (type png)
+<use figs/greyk10.png>
+Package pdftex.def Info: figs/greyk10.png  used on input line 620.
+(pdftex.def)             Requested size: 126.83426pt x 126.8329pt.
+
+Underfull \hbox (badness 1147) in paragraph at lines 620--620
+[]\OT1/cmr/m/n/10.95 Figure 25: |Greyscale with
+ []
+
+<figs/greyk50.png, id=98, 1027.84pt x 1027.84pt>
+File: figs/greyk50.png Graphic file (type png)
+<use figs/greyk50.png>
+Package pdftex.def Info: figs/greyk50.png  used on input line 627.
+(pdftex.def)             Requested size: 126.83426pt x 126.8329pt.
+
+Underfull \hbox (badness 1147) in paragraph at lines 627--627
+[]\OT1/cmr/m/n/10.95 Figure 26: |Greyscale with
+ []
+
+<figs/greyk100.png, id=99, 1027.84pt x 1027.84pt>
+File: figs/greyk100.png Graphic file (type png)
+<use figs/greyk100.png>
+Package pdftex.def Info: figs/greyk100.png  used on input line 634.
+(pdftex.def)             Requested size: 126.83426pt x 126.8329pt.
+
+Underfull \hbox (badness 1147) in paragraph at lines 634--634
+[]\OT1/cmr/m/n/10.95 Figure 27: |Greyscale with
+ []
+
+
+! LaTeX Error: \begin{figure} on input line 612 ended by \end{Gigure}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.635 \end{Gigure}
+                  
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+! Missing } inserted.
+<inserted text> 
+                }
+l.635 \end{Gigure}
+                  
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+! LaTeX Error: Not in outer par mode.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.637 \begin{figure}[htbp]
+                          
+You've lost some text.  Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+<figs/greyk200.png, id=100, 1027.84pt x 1027.84pt>
+File: figs/greyk200.png Graphic file (type png)
+<use figs/greyk200.png>
+Package pdftex.def Info: figs/greyk200.png  used on input line 644.
+(pdftex.def)             Requested size: 126.83426pt x 126.8329pt.
+
+Underfull \hbox (badness 1147) in paragraph at lines 644--644
+[]\OT1/cmr/m/n/10.95 Figure 28: |Greyscale with
+ []
+
+<figs/greyk500.png, id=101, 1027.84pt x 1027.84pt>
+File: figs/greyk500.png Graphic file (type png)
+<use figs/greyk500.png>
+Package pdftex.def Info: figs/greyk500.png  used on input line 652.
+(pdftex.def)             Requested size: 126.83426pt x 126.8329pt.
+
+Underfull \hbox (badness 1147) in paragraph at lines 652--652
+[]\OT1/cmr/m/n/10.95 Figure 29: |Greyscale with
+ []
+
+<figs/greyk1000.png, id=102, 1027.84pt x 1027.84pt>
+File: figs/greyk1000.png Graphic file (type png)
+<use figs/greyk1000.png>
+Package pdftex.def Info: figs/greyk1000.png  used on input line 659.
+(pdftex.def)             Requested size: 126.83426pt x 126.8329pt.
+
+Underfull \hbox (badness 1147) in paragraph at lines 659--659
+[]\OT1/cmr/m/n/10.95 Figure 30: |Greyscale with
+ []
+
+
+! LaTeX Error: \begin{figure} on input line 612 ended by \end{enumerate}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.662 \end{enumerate}
+                     
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+! Missing } inserted.
+<inserted text> 
+                }
+l.662 \end{enumerate}
+                     
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 665.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 665.
+
+[9] [10 <./figs/einsteink1.jpg> <./figs/einsteink5.jpg> <./figs/einsteink10.jpg
+>] [11 <./figs/einsteink20.jpg> <./figs/einsteink40.jpg> <./figs/einsteink100.j
+pg> <./figs/einstein120.jpg> <./figs/einsteink180.jpg> <./figs/einstein182.jpg>
+] [12 <./figs/globek1.jpg> <./figs/globek5.jpg> <./figs/globek10.jpg>] [13 <./f
+igs/globek50.jpg> <./figs/globek100.jpg> <./figs/globek200.jpg> <./figs/globek5
+00.jpg> <./figs/globek800.jpg> <./figs/globek840.jpg>] [14 <./figs/greyk1.png (
+PNG copy)> <./figs/greyk2.png (PNG copy)> <./figs/greyk5.png (PNG copy)>]
+[15]
+
+! LaTeX Error: \begin{enumerate} on input line 315 ended by \end{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.714 \end{document}
+                    
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+[16] (./report.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `report.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `report.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  6BE9C3B1CC530E4F5F20E3BD8C4762E3;3260.
+ )
+(\end occurred inside a group at level 1)
+
+### semi simple group (level 1) entered at line 315 (\begingroup)
+### bottom level 
+Here is how much of TeX's memory you used:
+ 11810 strings out of 476091
+ 188994 string characters out of 5794081
+ 1873330 words of memory out of 5000000
+ 31975 multiletter control sequences out of 15000+600000
+ 520643 words of font info for 62 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 75i,9n,76p,352b,598s stack positions out of 10000i,1000n,20000p,200000b,200000s
+{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/sha
+re/texmf/fonts/type1/public/cm-super/sfrm1095.pfb>
+Output written on report.pdf (17 pages, 2517777 bytes).
+PDF statistics:
+ 242 PDF objects out of 1000 (max. 8388607)
+ 166 compressed objects within 2 object streams
+ 63 named destinations out of 1000 (max. 500000)
+ 136 words of extra memory for PDF output out of 10000 (max. 10000000)
+

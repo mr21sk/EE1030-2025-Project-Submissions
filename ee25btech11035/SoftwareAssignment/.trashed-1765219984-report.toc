@@ -1,0 +1,20 @@
+\contentsline {section}{\numberline {0.1}Introduction}{2}{section.0.1}%
+\contentsline {subsection}{\numberline {0.1.1}Objective}{2}{subsection.0.1.1}%
+\contentsline {subsection}{\numberline {0.1.2}Implementation Choice}{2}{subsection.0.1.2}%
+\contentsline {section}{\numberline {0.2}Summary of the lecture on SVD by Gilbert Strang}{2}{section.0.2}%
+\contentsline {subsection}{\numberline {0.2.1}Singular Value Decomposition}{2}{subsection.0.2.1}%
+\contentsline {subsection}{\numberline {0.2.2}Geometric Intuition behind SVD}{2}{subsection.0.2.2}%
+\contentsline {subsection}{\numberline {0.2.3}Computing the matrices $U$, $V$ and $\Sigma $}{3}{subsection.0.2.3}%
+\contentsline {subsection}{\numberline {0.2.4}Relation to Subspaces}{3}{subsection.0.2.4}%
+\contentsline {section}{\numberline {0.3}Implemented Algorithm}{3}{section.0.3}%
+\contentsline {subsection}{\numberline {0.3.1}Comparision of Algorithms}{3}{subsection.0.3.1}%
+\contentsline {subsection}{\numberline {0.3.2}Jacobi Eigenvalue Method(The chosen Algorithm)}{4}{subsection.0.3.2}%
+\contentsline {subsubsection}{The Math behind the Algorithm}{4}{section*.2}%
+\contentsline {subsubsection}{Pseduocode: Jacobi Eigenvalue function}{4}{section*.3}%
+\contentsline {subsubsection}{Pseudocode: Main SVD Function}{7}{section*.4}%
+\contentsline {subsection}{\numberline {0.3.3}Rationale for Chosen Algorithm}{8}{subsection.0.3.3}%
+\contentsline {section}{\numberline {0.4}Results and Error Analysis}{8}{section.0.4}%
+\contentsline {subsection}{\numberline {0.4.1}Reconstructed Images}{8}{subsection.0.4.1}%
+\contentsline {section}{\numberline {0.5}Trade-offs between $k$, image quality and compression}{9}{section.0.5}%
+\contentsline {section}{\numberline {0.6}Conclusion}{15}{section.0.6}%
+\contentsline {section}{\numberline {0.7}References}{16}{section.0.7}%
