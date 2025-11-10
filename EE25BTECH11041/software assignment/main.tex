@@ -1,0 +1,963 @@
+%iffalse
+\let\negmedspace\undefined
+\let\negthickspace\undefined
+\documentclass[journal,12pt,onecolumn]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{txfonts}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{gensymb}
+\usepackage{comment}
+\usepackage[breaklinks=true]{hyperref}
+\usepackage{tkz-euclide} 
+\usepackage{listings}
+\usepackage{subcaption}
+\usepackage{gvv}         
+\documentclass{article}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{amsmath}
+%\def\inputGnumericTable{}                                 
+\usepackage[latin1]{inputenc}     
+\usepackage{xparse}
+\usepackage{color}                                            
+\usepackage{array}                                            
+\usepackage{longtable}                                       
+\usepackage{calc}                                             
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{hhline}                                           
+\usepackage{ifthen}                                           
+\usepackage{lscape}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{problem}{Problem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}{Example}[section]
+\newtheorem{definition}[problem]{Definition}
+\newcommand{\BEQA}{\begin{eqnarray}}
+\newcommand{\EEQA}{\end{eqnarray}}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+%\newcommand{\define}{\stackrel{\triangle}{=}}
+\theoremstyle{remark}
+\usepackage{ circuitikz }
+%\newtheorem{rem}{Remark}
+% Marks the beginning of the document
+\begin{document}
+\title{Software Assignment: Image compression}
+\author{EE25BTECH11041 - Naman Kumar}
+\maketitle
+\renewcommand{\thefigure}{\theenumi}
+\renewcommand{\thetable}{\theenumi}
+
+\section{Introduction-Singular Values Decomposition}
+The SVD expresses any (rectangular or square) matrix $\vec{A}$ as a product of two orthogonal matrices and a diagonal matrix of non-negative scalars:
+\begin{align}
+    \vec{A}=\vec{U}\vec{\Sigma}\vec{V}^T
+\end{align}
+where $\vec{U}$ and $\vec{V}$are orthogonal (or unitary) and $\vec{\Sigma}$ is diagonal with non-negative entries called singular values. The decomposition always exists and generalizes the eigen-decomposition of symmetric positive (semi)definite matrices; for symmetric positive definite matrices the two orthogonal factors coincide.
+\\
+\begin{itemize}
+    \item \textbf{Form and interpretation:}
+        \begin{itemize}
+            \item $\vec{U}$ contains an orthonormal basis of the column space (left singular vectors).
+            \item $\vec{V}$ contains an orthonormal basis of the row space / domain (right singular vectors).
+            \item $\vec{\Sigma}$ has singular values $\sigma_1 \geq \sigma_2\geq .. \geq 0 $ on the diagonal; these are scale factors that show how A stretches unit vectors.
+            \item Geometrically, SVD finds orthonormal bases so that $\vec{A}$ maps each right singular vector $\vec{v_i}$ to a scaled left singular vector:$\vec{A}\vec{v_i}=\sigma_i\vec{u_i}$. Null-space directions corresponds to zero singular values.
+        \end{itemize}
+    \item \textbf{Relation to the four fundamental sub-spaces:} The SVD arranges orthonormal bases for the row space, column space, null space and left-null space so $\vec{A}$ becomes diagonal between the row and column basis; the number of nonzero singular values equals the rank r.
+    \item \textbf{Practical remarks}: 
+    \begin{itemize}
+        \item SVD is a canonical factorization-exists for every matrix-and is central because it simultaneously diagonalizes the action of $\vec{A}$ between specially chosen orthonormal bases in domain and co-domain.
+        \item It unifies ideas about orthogonality, eigen decomposition of symmetric positive matrices, and the geometry of linear maps.
+    \end{itemize}
+\end{itemize}
+
+
+
+
+\parindent 0px There are various algorithms present to approximate eigenvalues of matrices. The best algorithms considering general $n\times n$ matrix are as following.\\
+
+\input{tables/table1}\\
+
+\section{Jacobi Method for Eigenvalue and Singular Value Decomposition}
+
+\subsection{Introduction}
+The Jacobi method is an iterative algorithm used to compute the eigenvalues and eigenvectors of a real symmetric matrix. 
+It relies on a sequence of orthogonal similarity transformations that progressively eliminate off-diagonal elements of the matrix until it becomes diagonal. 
+The diagonal entries then represent the eigenvalues, and the accumulated orthogonal transformations yield the corresponding eigenvectors.
+
+For the Singular Value Decomposition (SVD), a \textit{one-sided Jacobi method} is used, which operates directly on the original matrix $A$ rather than on $A^TA$ or $AA^T$, making it numerically stable and straightforward to implement.
+
+\subsection{Mathematical Foundation}
+
+Consider a real symmetric matrix $A \in \mathbb{R}^{n \times n}$.  
+The goal is to find an orthogonal matrix $V$ and a diagonal matrix $\Lambda$ such that
+\[
+A = V \Lambda V^T,
+\]
+where $\Lambda$ contains the eigenvalues and the columns of $V$ are the orthonormal eigenvectors of $A$.
+
+The Jacobi method achieves this by successively applying plane rotations that eliminate one off-diagonal element at a time.  
+At each iteration, the matrix is transformed as:
+\[
+A' = J^T A J,
+\]
+where $J$ is a \textbf{Jacobi rotation matrix}, defined as an identity matrix modified in the $(p,q)$-plane:
+\[
+J =
+\begin{bmatrix}
+1      &        &        &        &        \\
+       & \ddots &        &        &        \\
+       &        & c      & s      &        \\
+       &        & -s     & c      &        \\
+       &        &        &        & \ddots \\
+\end{bmatrix},
+\]
+where the parameters $c = \cos\theta$ and $s = \sin\theta$ are chosen such that the $(p,q)$ and $(q,p)$ elements of $A'$ become zero.
+
+The rotation angle $\theta$ is determined using:
+\[
+\tan(2\theta) = \frac{2A_{pq}}{A_{qq} - A_{pp}}.
+\]
+
+Once $\theta$ is found, the updated elements of $A$ are computed as:
+\[
+\begin{aligned}
+A'_{pp} &= c^2A_{pp} - 2csA_{pq} + s^2A_{qq}, \\
+A'_{qq} &= s^2A_{pp} + 2csA_{pq} + c^2A_{qq}, \\
+A'_{pq} &= A'_{qp} = 0, \\
+A'_{ik} &= A_{ik} \text{ for } i,k \neq p,q.
+\end{aligned}
+\]
+
+Each rotation maintains the symmetry of $A$ and preserves orthogonality.  
+After multiple sweeps through the matrix (annihilating all off-diagonal terms within a tolerance $\varepsilon$), $A$ converges to a diagonal matrix.
+
+\subsection{Algorithm Steps}
+\begin{enumerate}
+    \item Start with a symmetric matrix $A \in \mathbb{R}^{n\times n}$ and initialize $V = I_n$.
+    \item Repeat until convergence:
+    \begin{enumerate}
+        \item Find the largest off-diagonal element $A_{pq}$.
+        \item Compute $\tan(2\theta) = \dfrac{2A_{pq}}{A_{qq} - A_{pp}}$ and obtain $c = \cos\theta$, $s = \sin\theta$.
+        \item Form the Jacobi rotation matrix $J(p,q,\theta)$.
+        \item Update $A \leftarrow J^T A J$ and accumulate eigenvectors: $V \leftarrow V J$.
+    \end{enumerate}
+    \item The diagonal elements of $A$ are the eigenvalues, and the columns of $V$ are the eigenvectors.
+\end{enumerate}
+
+\subsection{One-Sided Jacobi Method for SVD}
+For non-symmetric or rectangular matrices $A \in \mathbb{R}^{m \times n}$, the \textbf{one-sided Jacobi SVD} method seeks orthogonal matrices $U$ and $V$ such that:
+\[
+A = U \Sigma V^T,
+\]
+where $\Sigma$ is diagonal with non-negative entries.
+
+The algorithm orthogonalizes the columns of $A$ pairwise using Givens rotations, ensuring $A^T A$ becomes diagonal without forming it explicitly.  
+This avoids potential numerical instability caused by squaring the condition number.
+
+\subsection{Convergence and Accuracy}
+The Jacobi method converges quadratically for symmetric matrices, ensuring high numerical accuracy.  
+Although it converges more slowly than the QR algorithm for large-scale problems, its stability and simplicity make it ideal for small to medium-sized matrices, educational purposes, and implementations in low-level languages like C.
+
+\subsection{Advantages and Applications}
+\begin{itemize}
+    \item Conceptually simple and easy to implement without advanced linear algebra libraries.
+    \item Produces highly accurate eigenvalues and orthogonal eigenvectors.
+    \item Well-suited for symmetric or nearly symmetric matrices.
+    \item Extensively used in image compression and principal component analysis (PCA) due to its stable orthogonal transformations.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+    \item Slow convergence for large matrices compared to QR or divide-and-conquer algorithms.
+    \item Requires multiple sweeps for convergence, increasing computational time.
+\end{itemize}
+
+\subsection{Summary}
+The Jacobi method offers a balance between numerical stability and implementation simplicity.  
+While not the fastest, it is an excellent choice for cases where accuracy and clarity of computation outweigh raw speed, such as in educational implementations and image compression systems built in C.
+
+
+\section{Error analysis - JPEG}
+\input{tables/error_jpeg}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/plot_error_jpg.png}
+    \caption{Error in approximation with C and Python}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Error analysis - PNG}
+\input{tables/error_jpeg}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/plot_error_png.png}
+    \caption{Error in approximation with C and Python}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Time to compress - JPEG}
+\input{tables/time_jpeg}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/plot_time_jpg.png}
+    \caption{Runtime comparison for JPEG compression in C and Python.}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Time to compress - JPEG}
+\input{tables/time_jpeg}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/plot_time_png.png}
+    \caption{Runtime comparison for JPEG compression in C and Python.}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\section*{Pseudocode for Image Compression using Jacobi SVD}
+
+% Algorithmic alone can break pages
+\begin{algorithmic}[1]
+\STATE \textbf{Define constants:} $eigens = 25$, $error = 10^{-8}$
+\STATE \textbf{Function:} matrix\_multiply($mat1$, $w1$, $h1$, $mat2$, $w2$, $h2$)
+\STATE \hspace{1em} \textbf{if} $w1 \neq h2$ \textbf{then return} 1
+\STATE \hspace{1em} \textbf{for} $i = 0$ to $h1-1$
+\STATE \hspace{2em} \textbf{for} $j = 0$ to $w2-1$
+\STATE \hspace{3em} sum = 0
+\STATE \hspace{3em} \textbf{for} $k = 0$ to $w1-1$
+\STATE \hspace{4em} sum += mat1[i*w1 + k] × mat2[k*w2 + j]
+\STATE \hspace{3em} result[i*w2 + j] = sum
+\STATE \hspace{1em} \textbf{return} 0
+\vspace{1em}
+\STATE \textbf{Function:} jacobi\_svd($A, V, sig, m, n$)
+\STATE \hspace{1em} Initialize $V = I_n$
+\STATE \hspace{1em} Repeat for $eigens$ iterations or until convergence
+\STATE \hspace{2em} For each pair of columns $(j,k)$ compute rotation
+\STATE \hspace{2em} Update $A$ and $V$
+\STATE \hspace{1em} Compute singular values $\sigma_j$
+\STATE \hspace{1em} Sort $\sigma$, $A$, and $V$ by descending order
+\vspace{1em}
+\STATE \textbf{Main Program:}
+\STATE \hspace{1em} Read input image (JPEG or PNG)
+\STATE \hspace{1em} Convert to grayscale PGM
+\STATE \hspace{1em} Apply Jacobi SVD
+\STATE \hspace{1em} Reconstruct using top $k$ singular values
+\STATE \hspace{1em} Write compressed image
+\STATE \hspace{1em} Output runtime and Frobenius error
+\end{algorithmic}
+
+
+
+\begin{algorithm}[H]
+\caption{PGM Image Compression using Singular Value Decomposition (SVD)}
+\KwIn{PGM grayscale image file path, integer $k$ (number of singular values)}
+\KwOut{Compressed image, Frobenius error, and runtime}
+
+\BlankLine
+\textbf{Step 1: Read the PGM image}\\
+open the image file in binary mode\;
+read the file header (check if format is P2 or P5)\;
+skip comment lines starting with '\#'\;
+read image width and height from next line\;
+skip the max value line (usually 255)\;
+\If{format == P5}{
+    read binary pixel values directly into array\;
+}
+\Else{
+    read ASCII pixel values using text reader\;
+}
+reshape pixel data into 2D matrix of size $(height, width)$\;
+\textit{// This loads the grayscale image as a numerical matrix.}
+
+\BlankLine
+\textbf{Step 2: Write the PGM image}\\
+clip all pixel values to [0,255] and convert to unsigned 8-bit\;
+open output file in binary mode\;
+write header: “P5 width height 255”\;
+write all pixel values in binary form\;
+\textit{// This saves any processed matrix as a valid grayscale PGM file.}
+
+\BlankLine
+\textbf{Step 3: Compress image using SVD}\\
+perform Singular Value Decomposition: $(U, S, V^T) = \text{svd}(A)$\;
+take first $k$ singular values and vectors: 
+$U_k = U[:, :k], S_k = S[:k], V_k = V^T[:k, :]$\;
+reconstruct image: $A_k = U_k \times diag(S_k) \times V_k$\;
+\textit{// Only top $k$ singular values are used to approximate the image.}
+
+\BlankLine
+\textbf{Step 4: Compute Frobenius norm}\\
+$E = \sqrt{\sum (A - A_k)^2}$\;
+\textit{// This gives the total reconstruction error between original and compressed image.}
+
+\BlankLine
+\textbf{Step 5: Main execution flow}\\
+prompt user to enter input PGM file path\;
+read the image using Step 1 → $A$\;
+convert $A$ to float type\;
+print image dimensions (width × height)\;
+prompt user for $k$ (compression rank)\;
+start timer\;
+perform compression using Step 3 → $(A_k, S)$\;
+clip $A_k$ values between 0 and 255\;
+save compressed image using Step 2\;
+compute error using Step 4\;
+display Frobenius error and runtime\;
+plot original and compressed images side by side\;
+\textit{// This shows how much quality is retained after compression.}
+
+\end{algorithm}
+
+
+
+\section{C-Code}
+\begin{verbatim}
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <jpeglib.h>
+#include <time.h>
+#include <png.h>
+
+#define eigens 25
+#define error 1e-8
+
+int matrix_multiply(const unsigned char *mat1, int w1, int h1,
+                    const unsigned char *mat2, int w2, int h2,
+                    int *result)
+{
+    if (w1 != h2) return 1;
+
+    for (int i = 0; i < h1; i++) {
+        for (int j = 0; j < w2; j++) {
+            int sum = 0;
+            for (int k = 0; k < w1; k++) {
+                sum += mat1[i * w1 + k] * mat2[k * w2 + j];
+            }
+            result[i * w2 + j] = sum;
+        }
+    }
+    return 0;
+}
+
+
+void transpose(const unsigned char *mat, int w, int h, int *result) {
+    for (int i = 0; i < h; i++) {
+        for (int j = 0; j < w; j++) {
+            result[j * h + i] = mat[i * w + j];
+        }
+    }
+}
+//jpeg read
+unsigned char *read_image(const char *filename, int *width, int *height) {
+    struct jpeg_decompress_struct cinfo;
+    struct jpeg_error_mgr jerr;
+    FILE *f = fopen(filename, "rb");
+    if (!f) { perror("open"); return NULL; }
+
+    cinfo.err = jpeg_std_error(&jerr);
+    jpeg_create_decompress(&cinfo);
+    jpeg_stdio_src(&cinfo, f);
+    jpeg_read_header(&cinfo, TRUE);
+    cinfo.out_color_space = JCS_GRAYSCALE;
+    jpeg_start_decompress(&cinfo);
+
+    *width = cinfo.output_width;
+    *height = cinfo.output_height;
+
+    unsigned char *pixels = malloc((*width) * (*height));
+    unsigned char *row = malloc(*width);
+
+    while (cinfo.output_scanline < cinfo.output_height) {
+        jpeg_read_scanlines(&cinfo, &row, 1);
+        int y = cinfo.output_scanline - 1;
+        for (int x = 0; x < *width; x++)
+            pixels[y * (*width) + x] = row[x];
+    }
+
+    free(row);
+    jpeg_finish_decompress(&cinfo);
+    jpeg_destroy_decompress(&cinfo);
+    fclose(f);
+
+    return pixels;
+}
+//write jpeg
+int write_jpeg(const char *filename, unsigned char *gray_data, int width, int height) {//, int quality
+    FILE *outfile = fopen(filename, "wb");
+    if (!outfile) {
+        perror("Cannot open output JPEG file");
+        return 1;
+    }
+
+    struct jpeg_compress_struct cinfo;
+    struct jpeg_error_mgr jerr;
+
+    cinfo.err = jpeg_std_error(&jerr);
+    jpeg_create_compress(&cinfo);
+    jpeg_stdio_dest(&cinfo, outfile);
+
+    cinfo.image_width = width;
+    cinfo.image_height = height;
+    cinfo.input_components = 1;
+    cinfo.in_color_space = JCS_GRAYSCALE;
+
+    jpeg_set_defaults(&cinfo);
+    //jpeg_set_quality(&cinfo, quality, TRUE);
+    jpeg_start_compress(&cinfo, TRUE);
+
+    int row_stride = width;
+    while (cinfo.next_scanline < cinfo.image_height) {
+        unsigned char *row_pointer = &gray_data[cinfo.next_scanline * row_stride];
+        jpeg_write_scanlines(&cinfo, &row_pointer, 1);
+    }
+
+    jpeg_finish_compress(&cinfo);
+    jpeg_destroy_compress(&cinfo);
+    fclose(outfile);
+
+    return 0;
+}
+//read pgm
+unsigned char *read_pgm(const char *filename, int *width, int *height)
+{
+    FILE *f = fopen(filename, "rb");
+    if (!f) {
+        perror("Cannot open PGM file");
+        return NULL;
+    }
+
+    char format[3];
+    if (fscanf(f, "%2s", format) != 1) {
+        fprintf(stderr, "Invalid PGM header\n");
+        fclose(f);
+        return NULL;
+    }
+
+    if (format[0] != 'P' || (format[1] != '5' && format[1] != '2')) {
+        fprintf(stderr, "Unsupported PGM format (use P2 or P5)\n");
+        fclose(f);
+        return NULL;
+    }
+    int c = fgetc(f);
+    while (c == '#') {
+        while (fgetc(f) != '\n');
+        c = fgetc(f);
+    }
+    ungetc(c, f);
+
+    int maxval;
+    if (fscanf(f, "%d %d %d", width, height, &maxval) != 3) {
+        fprintf(stderr, "Invalid PGM metadata\n");
+        fclose(f);
+        return NULL;
+    }
+    fgetc(f); 
+
+    unsigned char *data = malloc((*width) * (*height));
+    if (!data) {
+        perror("malloc");
+        fclose(f);
+        return NULL;
+    }
+
+    if (format[1] == '5') {
+        fread(data, 1, (*width) * (*height), f);
+    } else { 
+        for (int i = 0; i < (*width) * (*height); i++) {
+            int val;
+            fscanf(f, "%d", &val);
+            data[i] = (unsigned char)val;
+        }
+    }
+
+    fclose(f);
+    return data;
+}
+//write pgm
+int write_pgm(const char *filename, const unsigned char *data, int width, int height)
+{
+    FILE *f = fopen(filename, "wb");
+    if (!f) {
+        perror("Cannot open output PGM file");
+        return 1;
+    }
+
+    fprintf(f, "P5\n%d %d\n255\n", width, height);
+    fwrite(data, 1, width * height, f);
+    fclose(f);
+    return 0;
+}
+
+// PNG READ
+unsigned char *read_png(const char *filename, int *width, int *height) {
+    FILE *fp = fopen(filename, "rb");
+    if (!fp) {
+        perror("Cannot open PNG file");
+        return NULL;
+    }
+
+
+    unsigned char header[8];
+    fread(header, 1, 8, fp);
+    if (png_sig_cmp(header, 0, 8)) {
+        fprintf(stderr, "Error: %s is not a valid PNG file.\n", filename);
+        fclose(fp);
+        return NULL;
+    }
+
+    png_structp png_ptr = png_create_read_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
+    if (!png_ptr) { fclose(fp); return NULL; }
+
+    png_infop info_ptr = png_create_info_struct(png_ptr);
+    if (!info_ptr) { png_destroy_read_struct(&png_ptr, NULL, NULL); fclose(fp); return NULL; }
+
+    if (setjmp(png_jmpbuf(png_ptr))) {
+        png_destroy_read_struct(&png_ptr, &info_ptr, NULL);
+        fclose(fp);
+        return NULL;
+    }
+
+    png_init_io(png_ptr, fp);
+    png_set_sig_bytes(png_ptr, 8);
+    png_read_info(png_ptr, info_ptr);
+
+    *width = png_get_image_width(png_ptr, info_ptr);
+    *height = png_get_image_height(png_ptr, info_ptr);
+    int color_type = png_get_color_type(png_ptr, info_ptr);
+    int bit_depth = png_get_bit_depth(png_ptr, info_ptr);
+
+    if (bit_depth == 16)
+        png_set_strip_16(png_ptr);
+
+    if (color_type == PNG_COLOR_TYPE_PALETTE)
+        png_set_palette_to_rgb(png_ptr);
+
+    if (color_type == PNG_COLOR_TYPE_RGB ||
+        color_type == PNG_COLOR_TYPE_RGB_ALPHA)
+        png_set_rgb_to_gray_fixed(png_ptr, 1, -1, -1); // Convert RGB to Gray
+
+    if (color_type == PNG_COLOR_TYPE_GRAY_ALPHA)
+        png_set_strip_alpha(png_ptr);
+
+    png_read_update_info(png_ptr, info_ptr);
+
+    unsigned char *pixels = malloc((*width) * (*height));
+    png_bytep *row_pointers = malloc((*height) * sizeof(png_bytep));
+    for (int y = 0; y < *height; y++)
+        row_pointers[y] = pixels + y * (*width);
+
+    png_read_image(png_ptr, row_pointers);
+
+    png_destroy_read_struct(&png_ptr, &info_ptr, NULL);
+    free(row_pointers);
+    fclose(fp);
+
+    return pixels;
+}
+// A mxn
+void jacobi_svd(double *A, double *V ,double *sig, int m, int n){
+    // V= I
+    for(int i=0;i<n*n;i++) V[i]=0;
+    for(int i=0; i<n; i++) V[i*n+i]=1;
+    for(int i=0; i<eigens ;i++){
+        double max_off_diag=0;
+        for(int j=0; j<n-1 ; j++){
+            for(int k=j+1;k<n;k++){
+                double alpha =0,beta=0,gamma=0;
+                for (int l = 0; l < m; l++)
+                {
+                    double ap = A[n*l+j];
+                    double aq = A[n*l+k];
+
+                    alpha +=ap*ap;
+                    beta += aq*aq;
+                    gamma+= aq*ap;
+                }
+                max_off_diag = fmax(max_off_diag,fabs(gamma));
+                if ((fabs(gamma) < error * sqrt(alpha * beta))|| gamma==0.0) continue;
+
+                double tao = (beta - alpha) / (2.0 * gamma);
+                double t = (tao>=0?1:-1)/(fabs(tao)+sqrt(1+tao*tao));
+                double c = 1/sqrt(1+t*t);
+                double s = c*t;
+                
+                for (int l = 0; l < m; l++)
+                {
+                    double ap = A[l*n+j], aq = A[l*n+k];
+
+                    A[l*n+j]=c*ap-s*aq;
+                    A[l*n+k]=s*ap+c*aq;
+                }
+                for (int l = 0; l < n; l++)
+                {
+                    double vp = V[l*n+j], vq = V[l*n+k];
+
+                    V[l*n+j]=c*vp-s*vq;
+                    V[l*n+k]=s*vp+c*vq;
+                }
+            }
+        }
+        if(max_off_diag<error) break;
+    }
+    for (int j = 0; j < n; j++) {
+        double norm = 0;
+        for (int i = 0; i < m; i++) {
+            norm += A[i*n + j] * A[i*n + j];
+        }
+        sig[j] = sqrt(norm);
+    }   
+    for (int j = 0; j < n; j++) {
+        if (sig[j] > 1e-12)
+            for (int i = 0; i < m; i++)
+                A[i*n + j] /= sig[j];
+    }
+    for (int i = 0; i < n - 1; i++) {
+        int max_idx = i;
+        for (int j = i + 1; j < n; j++) {
+            if (sig[j] > sig[max_idx]) max_idx = j;
+        }
+        if (max_idx != i) {
+            // swap σ
+            double temp = sig[i];
+            sig[i] = sig[max_idx];
+            sig[max_idx] = temp;
+
+            for (int r = 0; r < m; r++) {
+                double tmp = A[r * n + i];
+                A[r * n + i] = A[r * n + max_idx];
+                A[r * n + max_idx] = tmp;
+            }
+
+            // swap V columns
+            for (int r = 0; r < n; r++) {
+                double tmp = V[r * n + i];
+                V[r * n + i] = V[r * n + max_idx];
+                V[r * n + max_idx] = tmp;
+            }
+        }
+    }
+}
+
+//forbenius norm
+double forbenius(double *A, int m, int n){
+    double sum=0;
+    for(int i=0; i<m;i++){
+        for (int j = 0; j < n; j++)
+        {
+            sum+=A[i*n+j]*A[i*n+j];
+        }
+    }
+    return sqrt(sum);
+}
+
+int main() {
+    int width, height;
+    char filename[256];
+    clock_t start, end;
+    double cpu_time_used;
+    start = clock();
+    int response;
+    printf("Enter image is jpeg(1) or png(0): ");
+    scanf("%d", &response);
+
+    if(response){
+        printf("Enter JPG path (e.g., ../../figs/name.jpg): ");
+        scanf("%255s", filename); 
+    
+        unsigned char *jpg = read_image(filename, &width, &height);
+        if (!jpg) return 1;
+    
+        if (write_pgm("../../figs/input_pgm/input.pgm", jpg, width, height) == 0)
+            printf("Successfully converted JPEG to PGM!\n");
+        else
+            printf("Failed to write PGM.\n");
+            free(jpg);
+    }
+    else{
+        printf("Enter PNG path (e.g., ../../figs/name.png): ");
+        scanf("%255s", filename); 
+    
+        unsigned char *png =  read_png(filename, &width, &height);
+        if (!png) return 1;
+    
+        if (write_pgm("../../figs/input_pgm/input.pgm", png, width, height) == 0)
+            printf("Successfully converted PNG to PGM!\n");
+        else
+            printf("Failed to write PGM.\n");
+            free(png);
+    }
+    unsigned char *img = read_pgm("../../figs/input_pgm/input.pgm", &width, &height);
+    if (!img) return 1;
+    // making char matrix into double matrix for jacobi
+    double *A = malloc(width * height * sizeof(double));
+    double *error_matrix = malloc(width * height * sizeof(double));
+    for (int i=0;i<height*width;i++) A[i]=img[i];
+
+    int minm = (height < width) ? height : width;
+    double *sig = calloc(minm, sizeof(double));
+
+    double *V = malloc(width*width*sizeof(double));
+    jacobi_svd(A,V, sig, height, width );
+
+    // now im=U , V=V, sig=sigma
+    int k;
+    printf("Enter values of k ");
+    scanf("%d", &k);
+    double *Ak = calloc(height*width, sizeof(double));
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < width; j++)
+        {
+            double sum=0;
+            for (int r = 0; r < k; r++)
+            {
+                sum+=A[i*width+r]*sig[r]*V[j*width+r];
+            }
+            if(sum<0) sum=0;
+            if(sum>255) sum=255;
+            Ak[i*width+j]=sum;
+        }
+    }
+    unsigned char *recon = malloc(height*width);
+    for (int i=0;i<height*width;i++) recon[i]=(unsigned char)(Ak[i]+0.5);
+
+    for (int i=0;i<height*width;i++) error_matrix[i]=fabs(recon[i]-img[i]);
+
+    write_pgm("../../figs/output_pgm/compressed_output.pgm", recon, width, height);
+    printf("Compressed image written.\n");
+    write_jpeg("../../figs/output_jpg_png/compressed_output.jpg",recon, width,height);
+    
+    printf("%lf\n", forbenius(error_matrix, height,width));
+
+    end = clock();
+    cpu_time_used = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+    printf("Runtime: %.6f seconds\n", cpu_time_used);
+
+    free(img);
+    free(A);
+    free(Ak);free(V);free(recon);free(sig);
+
+    return 0;
+}
+\end{verbatim}
+
+
+\section{Python-Code}
+\textbf{Using numpy to solve SVD faster:}
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+import time
+
+
+def read_pgm(filename):
+    with open(filename, 'rb') as f:
+        header = f.readline().decode().strip()
+        if header not in ['P2', 'P5']:
+            raise ValueError("Unsupported PGM format (only P2 or P5 supported).")
+
+        line = f.readline().decode()
+        while line.startswith('#'):
+            line = f.readline().decode()
+
+        width, height = map(int, line.split())
+        f.readline()  # skip maxval line
+        if header == 'P5':
+            data = np.frombuffer(f.read(width * height), dtype=np.uint8)
+        else:
+            data = np.loadtxt(f, dtype=np.uint8)
+
+    return data.reshape((height, width))
+
+
+def write_pgm(filename, img):
+    h, w = img.shape
+    img = np.clip(img, 0, 255).astype(np.uint8)
+    with open(filename, 'wb') as f:
+        f.write(f'P5\n{w} {h}\n255\n'.encode())
+        f.write(img.tobytes())
+
+
+def compress_image_svd(A, k):
+    U, S, VT = np.linalg.svd(A, full_matrices=False)
+    A_k = U[:, :k] @ np.diag(S[:k]) @ VT[:k, :]
+    return A_k, S
+
+
+def frobenius_norm(A, B):
+    return np.sqrt(np.sum((A - B) ** 2))
+
+filename = input("Enter PGM file path (e.g., ../../figs/input_pgm/input.pgm): ").strip()
+img = read_pgm(filename).astype(float)
+height, width = img.shape
+print(f"Loaded image: {width}x{height}")
+
+k = int(input("Enter k: "))
+start = time.time()
+
+print("Performing SVD compression...")
+compressed, sigma = compress_image_svd(img, k)
+
+compressed = np.clip(compressed, 0, 255)
+write_pgm("../../figs/output_pgm/compressed_output_python.pgm", compressed)
+
+err = frobenius_norm(img, compressed)
+print(f"Frobenius norm of error matrix = {err:.6f}")
+print("Compressed image saved as 'compressed_output_python.pgm'")
+
+end = time.time()
+print(f"Runtime: {end - start:.6f} seconds")
+
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+plt.title("Original")
+plt.imshow(img, cmap='gray')
+plt.axis('off')
+
+plt.subplot(1, 2, 2)
+plt.title(f"Compressed (k={k})")
+plt.imshow(compressed, cmap='gray')
+plt.axis('off')
+
+plt.tight_layout()
+plt.show()
+\end{verbatim}
+
+
+\section{Reconstructed images}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\columnwidth]{figs/globe.jpg}
+    \caption{Original globe}
+    \label{fig:placeholder}
+\end{figure}
+\begin{center}
+    Size: 146Kb
+\end{center}
+\begin{figure}[H]
+    \centering
+    % Image 1
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/output1.jpg}
+        \caption{For $k=50$ (C code)\\Size: 49.4 KB}
+    \end{subfigure}
+    \hfill
+    % Image 2
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/output2.jpg}
+        \caption{For $k=25$ (C code)\\Size: 43.4 KB}
+    \end{subfigure}
+    \hfill
+    % Image 3
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/output3.jpg}
+        \caption{For $k=5$ (C code)\\Size: 28 KB}
+    \end{subfigure}
+
+    \caption{Comparison of compressed images for different $k$ values using C code.}
+    \label{fig:compressed_c_code}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\columnwidth]{figs/greyscale.png}
+    \caption{Original greyscale}
+    \label{fig:placeholder}
+\end{figure}
+\begin{center}
+    Size: 926Kb
+\end{center}
+\begin{figure}[H]
+    \centering
+    % Image 1
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/greyscale2.jpg}
+        \caption{For $k=50$ (C code)\\}
+    \end{subfigure}
+    \hfill
+    % Image 2
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/greyscale3.jpg}
+        \caption{For $k=25$ (C code)\\}
+    \end{subfigure}
+    \hfill
+    % Image 3
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/greyscale1.jpg}
+        \caption{For $k=5$ (C code)}
+    \end{subfigure}
+
+    \caption{Comparison of compressed images for different $k$ values using C code.}
+    \label{fig:compressed_c_code}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\columnwidth]{figs/einstein.jpg}
+    \caption{Original einstein}
+    \label{fig:placeholder}
+\end{figure}
+\begin{center}
+    Size: 6Kb
+\end{center}
+\begin{figure}[H]
+    \centering
+    % Image 1
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/einstein3.jpg}
+        \caption{For $k=50$ (C code)\\}
+    \end{subfigure}
+    \hfill
+    % Image 2
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/einstein2.jpg}
+        \caption{For $k=25$ (C code)\\}
+    \end{subfigure}
+    \hfill
+    % Image 3
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figs/einstein1.jpg}
+        \caption{For $k=5$ (C code)}
+    \end{subfigure}
+
+    \caption{Comparison of compressed images for different $k$ values using C code.}
+    \label{fig:compressed_c_code}
+\end{figure}
+The quality of the reconstructed image in SVD-based compression depends on the number of singular values retained, denoted by k. As the value of k increases, more information about the image structure and details is preserved, leading to a clearer and more accurate reconstruction. When k is small, such as k=5, only the most dominant features are captured, and the image appears blurred with significant loss of detail. For moderate values like k=25, the main structure of the image becomes recognizable, but fine details are still missing. When k is larger, such as k=50, the reconstructed image closely matches the original with better sharpness and texture. Therefore, k controls the balance between compression and quality: a small k gives higher compression but lower visual quality, while a larger k reduces compression efficiency but preserves more detail.
+
+
+\section{References}
+\begin{itemize}
+    \item G. H. Golub and C. F. Van Loan, Matrix Computations, 4th Edition,  
+    \item Strang, Gilbert, Linear Algebra and Its Applications. New York, Academic Press, 1976. 
+    \item Online resources: \url{https://www.wikipedia.org}
+\end{itemize}
+
+\centering{Thank You}
+\end{document}
