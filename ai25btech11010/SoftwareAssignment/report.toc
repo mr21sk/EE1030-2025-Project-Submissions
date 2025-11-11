@@ -1,0 +1,19 @@
+\contentsline {section}{\numberline {I}Aim}{1}{section.1}%
+\contentsline {section}{\numberline {II}Summary of Strang's Video}{1}{section.2}%
+\contentsline {section}{\numberline {III}Explanation of the Implemented Algorithm}{1}{section.3}%
+\contentsline {subsection}{\numberline {\mbox {III-A}}Mathematical Steps}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {\mbox {III-B}}Pseudocode}{2}{subsection.3.2}%
+\contentsline {section}{\numberline {IV}Comparison with Other Algorithms}{3}{section.4}%
+\contentsline {subsection}{\numberline {\mbox {IV-A}}Why Power Iteration with Deflation Was Chosen}{3}{subsection.4.1}%
+\contentsline {subsection}{\numberline {\mbox {IV-B}}Why Other Algorithms Were Not Used}{4}{subsection.4.2}%
+\contentsline {section}{\numberline {V}Reconstructed Images for Different k}{5}{section.5}%
+\contentsline {subsection}{\numberline {\mbox {V-A}}einstein}{5}{subsection.5.1}%
+\contentsline {subsection}{\numberline {\mbox {V-B}}globe}{7}{subsection.5.2}%
+\contentsline {subsection}{\numberline {\mbox {V-C}}greyscale}{9}{subsection.5.3}%
+\contentsline {section}{\numberline {VI} Error Analysis}{10}{section.6}%
+\contentsline {subsection}{\numberline {\mbox {VI-A}}einstein}{11}{subsection.6.1}%
+\contentsline {subsection}{\numberline {\mbox {VI-B}}globe}{11}{subsection.6.2}%
+\contentsline {subsection}{\numberline {\mbox {VI-C}}greyscale}{12}{subsection.6.3}%
+\contentsline {section}{\numberline {VII}Discussion of Trade-offs and Reflections}{13}{section.7}%
+\contentsline {subsection}{\numberline {\mbox {VII-A}}Trade-offs}{13}{subsection.7.1}%
+\contentsline {subsection}{\numberline {\mbox {VII-B}}Reflections on Implementation Choice}{13}{subsection.7.2}%
